@@ -20,3 +20,14 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install --require-hashes -r requirements.txt
       - run: ansible-lint
+
+  lockfile:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: gh extension install github/gh-actions-lock --pin v0.4.1
+      - run: gh actions-lock --verify
