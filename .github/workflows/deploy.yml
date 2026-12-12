@@ -24,14 +24,14 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v6.1.0
+      - uses: actions/setup-python@v6.3.0
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install --require-hashes -r requirements.txt
-      - uses: tailscale/github-action@v4
+      - uses: tailscale/github-action@v4.4.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
