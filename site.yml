@@ -1,7 +1,6 @@
 ---
-- name: Home server
-  hosts: all
-  become: true
-  roles:
-    - karelak.infrastructure.linux
-    - karelak.infrastructure.docker
+- name: Linux
+  ansible.builtin.import_playbook: playbooks/linux.yml
+
+- name: Docker
+  ansible.builtin.import_playbook: playbooks/docker.yml

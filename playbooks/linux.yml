@@ -1,0 +1,6 @@
+---
+- name: Linux
+  hosts: all
+  become: true
+  roles:
+    - karelak.infrastructure.linux
