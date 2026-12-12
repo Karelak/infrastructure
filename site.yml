@@ -1,0 +1,7 @@
+---
+- name: Home server
+  hosts: all
+  become: true
+  roles:
+    - karelak.infrastructure.linux
+    - karelak.infrastructure.docker
