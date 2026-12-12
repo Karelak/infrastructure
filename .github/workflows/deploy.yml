@@ -25,12 +25,12 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v6.1.0
-      - uses: actions/setup-python@v6.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
-      - run: pip install --require-hashes -r requirements.txt
+          enable-cache: true
+          activate-environment: true
+      - run: uv sync --locked --no-dev
       - uses: tailscale/github-action@v4.4.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
