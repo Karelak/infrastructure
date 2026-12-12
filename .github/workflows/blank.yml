@@ -1,0 +1,44 @@
+
+name: Run Ansible Playbook
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'ansible/**'  # Only trigger when Ansible files change
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+
+    steps:
+      # Check out the repository
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # Install Python and Ansible
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Ansible
+        run: |
+          pip install ansible==13.7.0
+          pip install ansible-lint
+
+      # Install any required collections
+      - name: Install Ansible collections
+        run: |
+          ansible-galaxy collection install -r ansible/requirements.yml
+
+      - name: Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:ci
