@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "ansible": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@ansible/ansible-mcp-server",
+        "--stdio"
+      ],
+      "env": {
+        "WORKSPACE_ROOT": "/workspaces/infrastructure"
+      }
+    },
+    "deepwiki": {
+      "url": "https://mcp.deepwiki.com/mcp"
+    }
+  }
+}
