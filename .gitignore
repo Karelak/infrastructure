@@ -1,0 +1,14 @@
+.ansible/
+*.retry
+collections/*
+!collections/ansible_collections/
+collections/ansible_collections/*
+!collections/ansible_collections/karelak/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+*.log
+.DS_Store
+Thumbs.db
