@@ -1,51 +1,50 @@
-name: Run Ansible Playbook
+---
+name: Deploy
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - "ansible/**" # Only trigger when Ansible files change
-  # Allows you to run this workflow manually from the Actions tab
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
-  id-token: write # Required for the Tailscale action to request a JWT from GitHub
-  contents: read # Allows actions/checkout to read your repository
+  contents: read
 
 jobs:
-  deploy:
+  lint:
     runs-on: ubuntu-latest
-
     steps:
-      # Check out the repository
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      # Install Python and Ansible
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - run: pip install ansible==13.7.0 ansible-lint
+      - run: ansible-lint
 
-      - name: Install Ansible
-        run: |
-          pip install ansible==13.7.0
-          pip install ansible-lint
-
-      # Install any required collections
-      - name: Install Ansible collections
-        run: |
-          ansible-galaxy collection install -r ansible/requirements.yml
-
-      - name: Tailscale
-        uses: tailscale/github-action@v4
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install ansible==13.7.0
+      - uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
           tags: tag:ci
-
-      # Run your Ansible playbook over Tailscale
-      - name: Run Ansible playbook
-        run: |
-          ansible-playbook -i ansible/inventory.yml ansible/playbook.yml
+      - run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
+      - run: ansible-playbook site.yml
