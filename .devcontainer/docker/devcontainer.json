@@ -1,4 +1,7 @@
 {
+  "containerEnv": {
+    "ANSIBLE_CONFIG": "${containerWorkspaceFolder}/ansible/ansible.cfg"
+  },
   "containerUser": "root",
   "customizations": {
     "vscode": {

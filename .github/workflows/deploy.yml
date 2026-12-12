@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  ANSIBLE_CONFIG: ansible/ansible.cfg
+
 jobs:
   lint:
     uses: ./.github/workflows/lint.yml
@@ -46,4 +49,4 @@ jobs:
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
-      - run: ansible-playbook site.yml --limit ${{ matrix.host }}
+      - run: ansible-playbook ansible/site.yml --limit ${{ matrix.host }}
