@@ -40,4 +40,4 @@ jobs:
           tags: tag:ci
           ping: ${{ steps.inventory.outputs.hosts }}
           use-cache: "true"
-      - run: ansible-playbook ansible/site.yml
+      - run: ansible-playbook ansible/site.yml --limit ${{ matrix.host }}
