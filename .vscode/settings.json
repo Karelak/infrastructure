@@ -1,5 +1,6 @@
 {
   "yaml.schemas": {
     "https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible-lint-config.json": "file:///workspaces/infrastructure/.ansible-lint.yml"
-  }
+  },
+  "python.terminal.useEnvFile": true
 }
