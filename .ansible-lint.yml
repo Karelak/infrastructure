@@ -1,0 +1,15 @@
+---
+profile: production
+strict: true
+skip_list:
+  - galaxy
+enable_list:
+  - args
+  - empty-string-compare
+  - no-log-password
+  - no-same-owner
+  - no-prompting
+  - only-builtins
+  - yaml
+var_naming_pattern: ^[a-z_][a-z0-9_]*$
+loop_var_prefix: ^(__|{role}_)
