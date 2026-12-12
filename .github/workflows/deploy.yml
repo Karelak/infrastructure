@@ -11,6 +11,7 @@ permissions:
 
 env:
   ANSIBLE_CONFIG: ansible/ansible.cfg
+  ANSIBLE_HOST_KEY_CHECKING: "False"
 
 jobs:
   lint:
@@ -19,10 +20,6 @@ jobs:
   deploy:
     needs: lint
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        host: [homeserver]
-    environment: ${{ matrix.host }}
     permissions:
       contents: read
       id-token: write
@@ -34,16 +31,13 @@ jobs:
           enable-cache: true
           activate-environment: true
       - run: uv sync --locked --no-dev
+      - id: inventory
+        run: echo "hosts=$(ansible all --list-hosts | tail -n +2 | xargs | tr ' ' ',')" >> "$GITHUB_OUTPUT"
       - uses: tailscale/github-action@v4.4.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
           tags: tag:ci
-          ping: ${{ matrix.host }}
+          ping: ${{ steps.inventory.outputs.hosts }}
           use-cache: "true"
-      - run: |
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-        env:
-          KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
-      - run: ansible-playbook ansible/site.yml --limit ${{ matrix.host }}
+      - run: ansible-playbook ansible/site.yml
