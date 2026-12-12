@@ -10,6 +10,23 @@
         components: stable
         signed_by: https://download.docker.com/linux/debian/gpg
 
+    - name: install | Create Docker config directory
+      ansible.builtin.file:
+        path: /etc/docker
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: install | Configure Docker daemon
+      ansible.builtin.copy:
+        src: daemon.json
+        dest: /etc/docker/daemon.json
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart Docker
+
     - name: install | Install Docker
       ansible.builtin.apt:
         name:
