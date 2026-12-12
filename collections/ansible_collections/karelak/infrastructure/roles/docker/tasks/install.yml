@@ -1,7 +1,7 @@
 ---
-- name: Install Docker
+- name: install | Install Docker
   block:
-    - name: Add Docker repository
+    - name: install | Add Docker repository
       ansible.builtin.deb822_repository:
         name: docker
         types: deb
@@ -10,7 +10,7 @@
         components: stable
         signed_by: https://download.docker.com/linux/debian/gpg
 
-    - name: Install Docker
+    - name: install | Install Docker
       ansible.builtin.apt:
         name:
           - docker-ce
@@ -21,13 +21,13 @@
         state: present
         update_cache: true
 
-    - name: Start Docker
+    - name: install | Start Docker
       ansible.builtin.systemd_service:
         name: docker
         enabled: true
         state: started
 
-- name: Add user to docker group
+- name: install | Add user to docker group
   ansible.builtin.user:
     name: "{{ ansible_user }}"
     groups: docker

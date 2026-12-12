@@ -1,12 +1,12 @@
 ---
-- name: Configure apt
+- name: base | Configure apt
   block:
-    - name: Upgrade packages
+    - name: base | Upgrade packages
       ansible.builtin.apt:
         update_cache: true
         upgrade: dist
 
-    - name: Install base packages
+    - name: base | Install base packages
       ansible.builtin.apt:
         name:
           - ca-certificates
@@ -16,6 +16,6 @@
           - unattended-upgrades
         state: present
 
-- name: Set hostname
+- name: base | Set hostname
   ansible.builtin.hostname:
     name: "{{ inventory_hostname }}"

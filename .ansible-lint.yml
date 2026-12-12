@@ -9,6 +9,7 @@ enable_list:
   - no-log-password
   - no-same-owner
   - no-prompting
+  - name[prefix]
   - only-builtins
   - yaml
 var_naming_pattern: ^[a-z_][a-z0-9_]*$
