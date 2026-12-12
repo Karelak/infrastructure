@@ -22,30 +22,16 @@
         enabled: true
         state: started
 
-- name: tailscale | Join tailnet
-  when: tailscale_authkey is defined
-  block:
-    - name: tailscale | Read Tailscale status
-      ansible.builtin.command: tailscale status --json
+    - name: tailscale | Check Tailscale status
+      ansible.builtin.command: tailscale status
       register: linux_tailscale_status
       changed_when: false
-      check_mode: false
+      failed_when: false
 
-    - name: tailscale | Join tailnet
-      ansible.builtin.command: tailscale up --auth-key={{ tailscale_authkey }}
-      no_log: true
-      changed_when: true
-      when: (linux_tailscale_status.stdout | from_json).BackendState != 'Running'
-
-- name: tailscale | Configure Tailscale preferences
-  block:
-    - name: tailscale | Read Tailscale preferences
-      ansible.builtin.command: tailscale debug prefs
-      register: linux_tailscale_prefs
-      changed_when: false
-      check_mode: false
-
-    - name: tailscale | Enable Tailscale SSH
-      ansible.builtin.command: tailscale set --ssh
-      changed_when: true
-      when: not (linux_tailscale_prefs.stdout | from_json).RunSSH
+- name: tailscale | Join tailnet
+  ansible.builtin.command: tailscale up --auth-key={{ tailscale_authkey }}
+  no_log: true
+  changed_when: true
+  when:
+    - tailscale_authkey is defined
+    - linux_tailscale_status.rc != 0
