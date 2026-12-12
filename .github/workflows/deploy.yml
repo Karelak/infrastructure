@@ -14,9 +14,12 @@ jobs:
     uses: ./.github/workflows/lint.yml
 
   deploy:
-    environment: homeserver
     needs: lint
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        host: [homeserver]
+    environment: ${{ matrix.host }}
     permissions:
       contents: read
       id-token: write
@@ -31,6 +34,7 @@ jobs:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
           tags: tag:ci
+          ping: ${{ matrix.host }}
       - run: |
           install -d -m 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
@@ -39,4 +43,4 @@ jobs:
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
-      - run: ansible-playbook site.yml
+      - run: ansible-playbook site.yml --limit ${{ matrix.host }}
