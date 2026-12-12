@@ -41,4 +41,9 @@ jobs:
           tags: tag:ci
           ping: ${{ matrix.host }}
           use-cache: "true"
+      - run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+        env:
+          KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
       - run: ansible-playbook ansible/site.yml --limit ${{ matrix.host }}
