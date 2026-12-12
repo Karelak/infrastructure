@@ -1,4 +1,3 @@
-
 name: Run Ansible Playbook
 
 on:
@@ -6,14 +5,17 @@ on:
     branches:
       - main
     paths:
-      - 'ansible/**'  # Only trigger when Ansible files change
+      - "ansible/**" # Only trigger when Ansible files change
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+
+permissions:
+  id-token: write # Required for the Tailscale action to request a JWT from GitHub
+  contents: read # Allows actions/checkout to read your repository
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
 
     steps:
       # Check out the repository
@@ -24,7 +26,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Install Ansible
         run: |
@@ -42,3 +44,8 @@ jobs:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
           tags: tag:ci
+
+      # Run your Ansible playbook over Tailscale
+      - name: Run Ansible playbook
+        run: |
+          ansible-playbook -i ansible/inventory.yml ansible/playbook.yml
