@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  ANSIBLE_CONFIG: ansible/ansible.cfg
+
 jobs:
   lint:
     runs-on: ubuntu-latest
