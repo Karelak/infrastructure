@@ -1,11 +1,6 @@
 ---
 - name: base | Configure apt
   block:
-    - name: base | Upgrade packages
-      ansible.builtin.apt:
-        update_cache: true
-        upgrade: dist
-
     - name: base | Install base packages
       ansible.builtin.apt:
         name:
@@ -15,6 +10,18 @@
           - htop
           - unattended-upgrades
         state: present
+        update_cache: true
+
+    - name: base | Configure unattended upgrades
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: /etc/apt/apt.conf.d/{{ item }}
+        owner: root
+        group: root
+        mode: "0644"
+      loop:
+        - 20auto-upgrades
+        - 52unattended-upgrades-extra
 
 - name: base | Set hostname
   ansible.builtin.hostname:
