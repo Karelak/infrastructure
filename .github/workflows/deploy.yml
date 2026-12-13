@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      limit:
+        description: Ansible host pattern to deploy (a host, a group, or all)
+        default: all
 
 permissions:
   contents: read
@@ -17,13 +21,26 @@ jobs:
   lint:
     uses: ./.github/workflows/lint.yml
 
+  hosts:
+    runs-on: ubuntu-latest
+    outputs:
+      hosts: ${{ steps.inventory.outputs.hosts }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - id: inventory
+        run: echo "hosts=$(yq -o=json -I=0 '.all.hosts | keys' ansible/inventory.yml)" >> "$GITHUB_OUTPUT"
+
   deploy:
-    needs: lint
+    needs: [lint, hosts]
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        host: [homeserver]
+        host: ${{ fromJSON(needs.hosts.outputs.hosts) }}
     environment: ${{ matrix.host }}
+    concurrency:
+      group: deploy-${{ matrix.host }}
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
