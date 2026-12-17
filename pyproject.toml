@@ -5,4 +5,8 @@ requires-python = ">=3.12"
 dependencies = ["ansible==14.7.0"]
 
 [dependency-groups]
-dev = ["ansible-lint"]
+dev = [
+    "actionlint-py>=1.7.12.25",
+    "ansible-lint",
+    "zizmor>=1.33.1",
+]

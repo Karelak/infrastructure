@@ -23,11 +23,48 @@ jobs:
       - run: gh extension install github/gh-actions-lock --pin v0.4.1
       - run: gh actions-lock --verify
 
-  lint:
+  workflows:
     needs: lockfile
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          activate-environment: true
+      - run: uv sync --locked
+      - run: actionlint
+      - run: zizmor --format github .github/workflows
+
+  cloud-init:
+    needs: workflows
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq cloud-init
+      - name: Validate every cloud-init config
+        run: |
+          shopt -s nullglob
+          status=0
+          for file in cloud-init/*.yml cloud-init/*.yaml; do
+            cloud-init schema --annotate -c "$file" || status=1
+          done
+          exit "$status"
+
+  lint:
+    needs: workflows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.12"
