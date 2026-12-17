@@ -21,25 +21,11 @@ jobs:
   lint:
     uses: ./.github/workflows/lint.yml
 
-  hosts:
-    runs-on: ubuntu-latest
-    outputs:
-      hosts: ${{ steps.inventory.outputs.hosts }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - id: inventory
-        run: echo "hosts=$(yq -o=json -I=0 '.all.hosts | keys' ansible/inventory.yml)" >> "$GITHUB_OUTPUT"
-
   deploy:
-    needs: [lint, hosts]
+    needs: lint
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        host: ${{ fromJSON(needs.hosts.outputs.hosts) }}
-    environment: ${{ matrix.host }}
     concurrency:
-      group: deploy-${{ matrix.host }}
+      group: deploy
       cancel-in-progress: false
     permissions:
       contents: read
@@ -57,6 +43,7 @@ jobs:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
           tags: tag:ci
-          ping: ${{ matrix.host }}
           use-cache: "true"
-      - run: ansible-playbook ansible/site.yml --limit ${{ matrix.host }}
+      - run: ansible-playbook ansible/site.yml --limit "$LIMIT"
+        env:
+          LIMIT: ${{ inputs.limit || 'all' }}
