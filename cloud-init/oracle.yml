@@ -1,0 +1,12 @@
+#cloud-config
+---
+
+ansible:
+  install_method: distro
+  package_name: ansible
+  galaxy:
+    actions:
+      - [ansible-galaxy, collection, install, oracle.oci]
+  pull:
+    - url: https://github.com/karelak/infrastructure.git
+      playbook_names: [ansible/playbooks/bootstrap.yml]

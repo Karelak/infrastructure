@@ -3,6 +3,8 @@ profile: production
 strict: true
 skip_list:
   - galaxy
+  # The cloud-init header must start with "#cloud-config".
+  - yaml[comments]
 enable_list:
   - args
   - empty-string-compare
