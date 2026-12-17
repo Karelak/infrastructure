@@ -18,15 +18,11 @@ env:
   ANSIBLE_HOST_KEY_CHECKING: "False"
 
 jobs:
-  lockfile:
-    uses: ./.github/workflows/lockfile.yml
-
-  lint:
-    needs: lockfile
-    uses: ./.github/workflows/lint.yml
+  ci:
+    uses: ./.github/workflows/ci.yml
 
   deploy:
-    needs: lint
+    needs: ci
     runs-on: ubuntu-latest
     concurrency:
       group: deploy
