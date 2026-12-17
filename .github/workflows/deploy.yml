@@ -18,7 +18,11 @@ env:
   ANSIBLE_HOST_KEY_CHECKING: "False"
 
 jobs:
+  lockfile:
+    uses: ./.github/workflows/lockfile.yml
+
   lint:
+    needs: lockfile
     uses: ./.github/workflows/lint.yml
 
   deploy:
