@@ -1,5 +1,5 @@
 ---
-name: Lockfile
+name: CI
 
 on:
   pull_request:
@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  ANSIBLE_CONFIG: ansible/ansible.cfg
 
 jobs:
   lockfile:
@@ -19,3 +22,16 @@ jobs:
           persist-credentials: false
       - run: gh extension install github/gh-actions-lock --pin v0.4.1
       - run: gh actions-lock --verify
+
+  lint:
+    needs: lockfile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          activate-environment: true
+      - run: uv sync --locked
+      - run: ansible-lint
