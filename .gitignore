@@ -327,9 +327,4 @@ $RECYCLE.BIN/
 
 # Custom rules (everything added below won't be overriden by 'Generate .gitignore File' if you use 'Update' option)
 
-.ansible/
-ansible/collections/*
-!ansible/collections/ansible_collections/
-ansible/collections/ansible_collections/*
-!ansible/collections/ansible_collections/karelak/
 .claude/worktrees/
