@@ -14,6 +14,13 @@
     "deepwiki": {
       "url": "https://mcp.deepwiki.com/mcp",
       "type": "http"
+    },
+    "github": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token) exec github-mcp-server stdio"
+      ]
     }
   }
 }
