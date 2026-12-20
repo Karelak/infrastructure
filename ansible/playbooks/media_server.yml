@@ -1,0 +1,6 @@
+---
+- name: Media server
+  hosts: grandparents
+  become: true
+  roles:
+    - karelak.infrastructure.media_server

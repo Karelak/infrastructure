@@ -7,3 +7,6 @@
 
 - name: Docker
   ansible.builtin.import_playbook: playbooks/docker.yml
+
+- name: Media server
+  ansible.builtin.import_playbook: playbooks/media_server.yml
