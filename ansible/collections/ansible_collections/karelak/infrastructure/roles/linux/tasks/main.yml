@@ -2,6 +2,9 @@
 - name: Import base tasks
   ansible.builtin.import_tasks: base.yml
 
+- name: Import autoupdate tasks
+  ansible.builtin.import_tasks: autoupdate.yml
+
 - name: Import terminfo tasks
   ansible.builtin.import_tasks: terminfo.yml
 
