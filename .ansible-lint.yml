@@ -19,7 +19,6 @@ enable_list:
   - no-same-owner
   - no-prompting
   - name[prefix]
-  - only-builtins
   - yaml
 var_naming_pattern: ^[a-z_][a-z0-9_]*$
 loop_var_prefix: ^(__|{role}_)
