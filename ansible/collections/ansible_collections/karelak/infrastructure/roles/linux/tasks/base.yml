@@ -1,29 +1,15 @@
 ---
-- name: base | Configure apt
-  block:
-    - name: base | Install base packages
-      ansible.builtin.apt:
-        name:
-          - ca-certificates
-          - curl
-          - git
-          - htop
-          - logrotate
-          - python3-debian
-          - unattended-upgrades
-        state: present
-        update_cache: true
-
-    - name: base | Configure unattended upgrades
-      ansible.builtin.copy:
-        src: "{{ item }}"
-        dest: /etc/apt/apt.conf.d/{{ item }}
-        owner: root
-        group: root
-        mode: "0644"
-      loop:
-        - 20auto-upgrades
-        - 52unattended-upgrades-extra
+- name: base | Install base packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - git
+      - logrotate
+      - python3-debian
+      - mosh
+    state: present
+    update_cache: true
 
 - name: base | Set hostname
   ansible.builtin.hostname:
