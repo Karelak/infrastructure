@@ -6,6 +6,7 @@
       - curl
       - git
       - btop
+      - htop
       - logrotate
       - python3-debian
       - mosh
