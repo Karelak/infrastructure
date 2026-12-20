@@ -1,0 +1,9 @@
+---
+- name: Import install tasks
+  ansible.builtin.import_tasks: install.yml
+
+- name: Import library tasks
+  ansible.builtin.import_tasks: library.yml
+
+- name: Import ufw tasks
+  ansible.builtin.import_tasks: ufw.yml

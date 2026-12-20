@@ -1,0 +1,14 @@
+---
+- name: ufw | Allow DLNA SSDP discovery
+  community.general.ufw:
+    rule: allow
+    port: "1900"
+    proto: udp
+    comment: DLNA SSDP
+
+- name: ufw | Allow MiniDLNA HTTP
+  community.general.ufw:
+    rule: allow
+    port: "8200"
+    proto: tcp
+    comment: MiniDLNA

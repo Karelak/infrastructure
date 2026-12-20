@@ -1,0 +1,21 @@
+---
+- name: install | Install MiniDLNA
+  ansible.builtin.apt:
+    name: minidlna
+    state: present
+    update_cache: true
+
+- name: install | Configure MiniDLNA
+  ansible.builtin.template:
+    src: minidlna.conf.j2
+    dest: /etc/minidlna.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart MiniDLNA
+
+- name: install | Start MiniDLNA
+  ansible.builtin.systemd_service:
+    name: minidlna
+    enabled: true
+    state: started
