@@ -9,6 +9,7 @@
           - git
           - htop
           - logrotate
+          - python3-debian
           - unattended-upgrades
         state: present
         update_cache: true

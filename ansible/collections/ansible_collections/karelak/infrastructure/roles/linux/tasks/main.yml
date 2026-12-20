@@ -1,9 +1,12 @@
 ---
 - name: Import base tasks
   ansible.builtin.import_tasks: base.yml
+  tags: [base]
 
 - name: Import terminfo tasks
   ansible.builtin.import_tasks: terminfo.yml
+  tags: [terminfo]
 
 - name: Import Tailscale tasks
   ansible.builtin.import_tasks: tailscale.yml
+  tags: [tailscale]
