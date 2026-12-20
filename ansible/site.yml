@@ -2,5 +2,8 @@
 - name: Linux
   ansible.builtin.import_playbook: playbooks/linux.yml
 
+- name: Tailscale
+  ansible.builtin.import_playbook: playbooks/tailscale.yml
+
 - name: Docker
   ansible.builtin.import_playbook: playbooks/docker.yml

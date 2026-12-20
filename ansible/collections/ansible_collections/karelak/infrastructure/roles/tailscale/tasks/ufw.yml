@@ -1,0 +1,9 @@
+---
+# The tailscale0 allow rule lives in the linux role's ufw.yml, so the firewall
+# never comes up without it: deploys reach the hosts over Tailscale.
+- name: ufw | Allow Tailscale direct connections
+  community.general.ufw:
+    rule: allow
+    port: 41641
+    proto: udp
+    comment: Tailscale direct connections
