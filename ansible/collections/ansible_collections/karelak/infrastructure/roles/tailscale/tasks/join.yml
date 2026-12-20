@@ -1,6 +1,5 @@
 ---
 - name: join | Join tailnet
-  when: tailscale_authkey is defined
   block:
     - name: join | Read Tailscale status
       ansible.builtin.command: tailscale status --json
