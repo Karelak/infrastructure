@@ -5,8 +5,5 @@
 - name: Import autoupdate tasks
   ansible.builtin.import_tasks: autoupdate.yml
 
-- name: Import terminfo tasks
-  ansible.builtin.import_tasks: terminfo.yml
-
 - name: Import ufw tasks
   ansible.builtin.import_tasks: ufw.yml
