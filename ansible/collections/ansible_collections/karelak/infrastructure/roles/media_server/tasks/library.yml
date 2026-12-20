@@ -1,0 +1,33 @@
+---
+- name: library | Create media group
+  ansible.builtin.group:
+    name: media
+    system: true
+
+- name: library | Add users to media group
+  ansible.builtin.user:
+    name: "{{ media_server_user }}"
+    groups: media
+    append: true
+  loop:
+    - "{{ ansible_user }}"
+    - minidlna
+  loop_control:
+    loop_var: media_server_user
+  notify: Restart MiniDLNA
+
+- name: library | Create media directories
+  ansible.builtin.file:
+    path: "{{ media_server_dir }}"
+    state: directory
+    owner: root
+    group: media
+    mode: "2775"
+  loop:
+    - /srv/media
+    - /srv/media/films
+    - /srv/media/shows
+    - /srv/media/music
+    - /srv/media/photos
+  loop_control:
+    loop_var: media_server_dir
