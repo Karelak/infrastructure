@@ -6,4 +6,5 @@
   ansible.builtin.import_tasks: ufw.yml
 
 - name: Import join tasks
+  when: tailscale_authkey is defined
   ansible.builtin.import_tasks: join.yml
