@@ -1,6 +1,10 @@
 ---
 profile: production
 strict: true
+offline: true
+exclude_paths:
+  - .venv/
+  - .github/
 skip_list:
   - galaxy
   # The cloud-init header must start with "#cloud-config".
@@ -8,6 +12,7 @@ skip_list:
 enable_list:
   - args
   - empty-string-compare
+  - jinja-template-extension
   - no-log-password
   - no-same-owner
   - no-prompting
