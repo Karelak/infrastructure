@@ -1,0 +1,6 @@
+---
+- name: Tailscale
+  hosts: all
+  become: true
+  roles:
+    - karelak.infrastructure.tailscale

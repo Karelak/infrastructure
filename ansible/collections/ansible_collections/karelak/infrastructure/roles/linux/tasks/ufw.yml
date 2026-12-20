@@ -18,13 +18,6 @@
     proto: udp
     comment: mosh
 
-- name: ufw | Allow Tailscale direct connections
-  community.general.ufw:
-    rule: allow
-    port: 41641
-    proto: udp
-    comment: Tailscale direct connections
-
 - name: ufw | Allow all traffic on Tailscale interface
   community.general.ufw:
     rule: allow
