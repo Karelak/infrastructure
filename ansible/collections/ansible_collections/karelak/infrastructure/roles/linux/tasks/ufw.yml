@@ -18,8 +18,6 @@
     proto: udp
     comment: mosh
 
-# Kept here rather than in the tailscale role so the firewall never comes up
-# without it: deploys reach the hosts over Tailscale.
 - name: ufw | Allow all traffic on Tailscale interface
   community.general.ufw:
     rule: allow
