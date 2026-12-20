@@ -9,15 +9,39 @@
     rule: limit
     port: ssh
     proto: tcp
+    comment: SSH
 
 - name: ufw | Allow mosh
   community.general.ufw:
     rule: allow
     port: 60000:61000
     proto: udp
+    comment: mosh
+
+- name: ufw | Allow Tailscale direct connections
+  community.general.ufw:
+    rule: allow
+    port: 41641
+    proto: udp
+    comment: Tailscale direct connections
 
 - name: ufw | Allow all traffic on Tailscale interface
   community.general.ufw:
     rule: allow
     direction: in
     interface: tailscale0
+    comment: Tailscale interface
+
+- name: ufw | Deny incoming by default
+  community.general.ufw:
+    default: deny
+    direction: incoming
+
+- name: ufw | Allow outgoing by default
+  community.general.ufw:
+    default: allow
+    direction: outgoing
+
+- name: ufw | Enable ufw
+  community.general.ufw:
+    state: enabled
