@@ -16,34 +16,6 @@
     loop_var: media_server_user
   notify: Restart MiniDLNA
 
-- name: library | Create media parent directories
-  ansible.builtin.file:
-    path: "{{ media_server_dir }}"
-    state: directory
-    owner: root
-    group: media
-    mode: "2775"
-  loop:
-    - /srv/media
-    - /srv/media/Video
-  loop_control:
-    loop_var: media_server_dir
-
-- name: library | Migrate legacy media directories
-  ansible.builtin.command:
-    cmd: mv {{ media_server_move['src'] }} {{ media_server_move['dest'] }}
-    removes: "{{ media_server_move['src'] }}"
-    creates: "{{ media_server_move['dest'] }}"
-  loop:
-    - { src: /srv/media/films, dest: /srv/media/Video/Movies }
-    - { src: /srv/media/shows, dest: /srv/media/Video/TV }
-    - { src: /srv/media/music, dest: /srv/media/Music }
-    - { src: /srv/media/photos, dest: /srv/media/Pictures }
-  loop_control:
-    loop_var: media_server_move
-    label: "{{ media_server_move['src'] }} -> {{ media_server_move['dest'] }}"
-  notify: Restart MiniDLNA
-
 - name: library | Create media directories
   ansible.builtin.file:
     path: "{{ media_server_dir }}"
@@ -52,8 +24,10 @@
     group: media
     mode: "2775"
   loop:
+    - /srv/media
     - /srv/media/Music
     - /srv/media/Pictures
+    - /srv/media/Video
     - /srv/media/Video/Movies
     - /srv/media/Video/TV
   loop_control:
