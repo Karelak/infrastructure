@@ -81,4 +81,5 @@ jobs:
           enable-cache: true
           activate-environment: true
       - run: uv sync --locked
+      - run: ansible-galaxy collection install -r ansible/collections/requirements.yml
       - run: ansible-lint
