@@ -1,13 +1,20 @@
 ---
 profile: production
 strict: true
+offline: true
+exclude_paths:
+  - .venv/
+  - .github/
+  - cloud-init/
+  - ansible/collections/ansible_collections/*.info/
+  - ansible/collections/ansible_collections/oracle/
+  - ansible/collections/ansible_collections/community/
 skip_list:
   - galaxy
-  # The cloud-init header must start with "#cloud-config".
-  - yaml[comments]
 enable_list:
   - args
   - empty-string-compare
+  - jinja-template-extension
   - no-log-password
   - no-same-owner
   - no-prompting
