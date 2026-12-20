@@ -5,6 +5,10 @@ offline: true
 exclude_paths:
   - .venv/
   - .github/
+  # Collections installed from requirements.yml; only karelak is ours.
+  - ansible/collections/ansible_collections/*.info/
+  - ansible/collections/ansible_collections/oracle/
+  - ansible/collections/ansible_collections/community/
 skip_list:
   - galaxy
   # The cloud-init header must start with "#cloud-config".
