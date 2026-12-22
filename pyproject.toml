@@ -11,5 +11,9 @@ dependencies = [
 dev = [
     "actionlint-py>=1.7.12.25",
     "ansible-lint",
+    "ruff>=0.17.8",
     "zizmor>=1.33.1",
 ]
+
+[tool.ruff.lint]
+ignore = ["EXE001"]

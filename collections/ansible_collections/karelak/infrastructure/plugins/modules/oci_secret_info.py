@@ -40,14 +40,17 @@ def secrets_client(params):
 
 def main():
     module = AnsibleModule(
-        argument_spec=dict(
-            secret_id=dict(type="str", required=True),
-            domain_url=dict(type="str", fallback=(env_fallback, ["OCI_DOMAIN_URL"])),
-            client_id=dict(type="str", fallback=(env_fallback, ["OCI_CLIENT_ID"])),
-            client_secret=dict(
-                type="str", no_log=True, fallback=(env_fallback, ["OCI_CLIENT_SECRET"])
-            ),
-        ),
+        argument_spec={
+            "secret_id": {"required": True},
+            "domain_url": {
+                "fallback": (env_fallback, ["OCI_DOMAIN_URL"]),
+            },
+            "client_id": {"fallback": (env_fallback, ["OCI_CLIENT_ID"])},
+            "client_secret": {
+                "no_log": True,
+                "fallback": (env_fallback, ["OCI_CLIENT_SECRET"]),
+            },
+        },
         required_together=[("domain_url", "client_id", "client_secret")],
         supports_check_mode=True,
     )
@@ -60,7 +63,7 @@ def main():
             .get_secret_bundle(module.params["secret_id"])
             .data
         )
-    except Exception as error:
+    except (OSError, oci.exceptions.ClientError, oci.exceptions.ServiceError) as error:
         module.fail_json(
             msg="Could not read the secret: " + to_native(error),
             exception=traceback.format_exc(),
