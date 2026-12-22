@@ -47,39 +47,11 @@ jobs:
           audience: ${{ secrets.TS_AUDIENCE }}
           tags: tag:ci
           use-cache: "true"
-      # Swaps the GitHub OIDC token for a short-lived OCI session token.
-      - name: Log in to OCI
-        env:
-          CLIENT_ID: ${{ secrets.OCI_CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.OCI_CLIENT_SECRET }}
-          DOMAIN_URL: ${{ secrets.OCI_DOMAIN_URL }}
-          TENANCY: ${{ secrets.OCI_TENANCY }}
-        run: |
-          umask 077
-          mkdir -p ~/.oci
-          openssl genrsa -out ~/.oci/key.pem 2048
-          public_key=$(openssl pkey -in ~/.oci/key.pem -pubout -outform DER | base64 -w0)
-          jwt=$(curl -sS --fail-with-body -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=oci" | jq -er .value)
-          echo "::add-mask::$jwt"
-          curl -sS --fail-with-body "$DOMAIN_URL/oauth2/v1/token" \
-            --user "$CLIENT_ID:$CLIENT_SECRET" \
-            --data-urlencode grant_type=urn:ietf:params:oauth:grant-type:token-exchange \
-            --data-urlencode requested_token_type=urn:oci:token-type:oci-upst \
-            --data-urlencode "public_key=$public_key" \
-            --data-urlencode "subject_token=$jwt" \
-            --data-urlencode subject_token_type=jwt \
-            -o ~/.oci/response.json || { jq '{error, error_description}' ~/.oci/response.json; exit 1; }
-          jq -erj .token ~/.oci/response.json > ~/.oci/token
-          rm ~/.oci/response.json
-          cat > ~/.oci/config <<EOF
-          [DEFAULT]
-          tenancy=$TENANCY
-          region=uk-london-1
-          key_file=$HOME/.oci/key.pem
-          security_token_file=$HOME/.oci/token
-          EOF
       - run: ansible-playbook site.yml --limit "$LIMIT"
         env:
-          OCI_ANSIBLE_AUTH_TYPE: security_token
           LIMIT: ${{ inputs.limit || 'all' }}
+          OCI_ANSIBLE_AUTH_TYPE: security_token
+          OCI_CLIENT_ID: ${{ secrets.OCI_CLIENT_ID }}
+          OCI_CLIENT_SECRET: ${{ secrets.OCI_CLIENT_SECRET }}
+          OCI_DOMAIN_URL: ${{ secrets.OCI_DOMAIN_URL }}
+          OCI_TENANCY: ${{ secrets.OCI_TENANCY }}

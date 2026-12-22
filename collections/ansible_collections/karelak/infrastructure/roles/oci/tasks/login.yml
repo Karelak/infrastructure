@@ -1,0 +1,62 @@
+---
+- name: login | Create OCI config directory
+  ansible.builtin.file:
+    path: "{{ oci_config_dir }}"
+    state: directory
+    mode: "0700"
+
+- name: login | Create session key
+  community.crypto.openssl_privatekey:
+    path: "{{ oci_config_dir }}/key.pem"
+    size: 2048
+    mode: "0600"
+
+- name: login | Read session public key
+  community.crypto.openssl_privatekey_info:
+    path: "{{ oci_config_dir }}/key.pem"
+  register: oci_key
+
+- name: login | Get GitHub OIDC token
+  ansible.builtin.uri:
+    url: "{{ oci_github_token_url }}&audience=oci"
+    headers:
+      Authorization: Bearer {{ oci_github_token }}
+  register: oci_github
+  no_log: true
+
+- name: login | Exchange it for an OCI session token
+  ansible.builtin.uri:
+    url: "{{ oci_domain_url }}/oauth2/v1/token"
+    method: POST
+    url_username: "{{ oci_client_id }}"
+    url_password: "{{ oci_client_secret }}"
+    force_basic_auth: true
+    body_format: form-urlencoded
+    body:
+      grant_type: urn:ietf:params:oauth:grant-type:token-exchange
+      requested_token_type: urn:oci:token-type:oci-upst
+      public_key: "{{ oci_key.public_key | regex_replace('-----[A-Z ]+-----|\\s', '') }}"
+      subject_token: "{{ oci_github.json.value }}"
+      subject_token_type: jwt
+  register: oci_session
+  failed_when: false
+  no_log: true
+
+- name: login | Check that OCI accepted the token
+  ansible.builtin.assert:
+    that: oci_session.json.token is defined
+    fail_msg: "{{ (oci_session.json | default({})).error_description | default('No response from OCI') }}"
+    quiet: true
+
+- name: login | Save session token
+  ansible.builtin.copy:
+    content: "{{ oci_session.json.token }}"
+    dest: "{{ oci_config_dir }}/token"
+    mode: "0600"
+  no_log: true
+
+- name: login | Write OCI config
+  ansible.builtin.template:
+    src: config.j2
+    dest: "{{ oci_config_dir }}/config"
+    mode: "0600"

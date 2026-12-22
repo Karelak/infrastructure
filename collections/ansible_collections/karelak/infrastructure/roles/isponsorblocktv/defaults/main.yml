@@ -1,5 +1,6 @@
 ---
 # Vault secret holding a JSON list of devices:
-# [{"name": "Living room", "screen_id": "...", "offset": 0}, {"name": "Bedroom", ...}]
-isponsorblocktv_secret_id: ocid1.vaultsecret.oc1.uk-london-1.amaaaaaav7fjefiastsvmiedjwrredo5heo57pdb65bvedaouwhjn2jgwp4a
+# [{"name": "Living room", "screen_id": "...", "offset": 0}, ...]
+isponsorblocktv_secret_id: >-
+  ocid1.vaultsecret.oc1.uk-london-1.amaaaaaav7fjefiastsvmiedjwrredo5heo57pdb65bvedaouwhjn2jgwp4a
 isponsorblocktv_root: /opt/isponsorblocktv
