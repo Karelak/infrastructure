@@ -1,0 +1,11 @@
+---
+- name: Import secret tasks
+  ansible.builtin.import_tasks: secret.yml
+
+- name: Import tailscale role
+  ansible.builtin.import_role:
+    name: karelak.infrastructure.tailscale
+  vars:
+    tailscale_authkey: "{{ oci_bootstrap_oauth_secret }}?ephemeral=false&preauthorized=true"
+    oci_bootstrap_oauth_secret: >-
+      {{ oci_bootstrap_secret.secret_bundle.secret_bundle_content.content | b64decode | trim }}

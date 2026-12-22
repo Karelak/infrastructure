@@ -19,4 +19,4 @@ ansible:
   pull:
     - url: https://github.com/karelak/infrastructure.git
       inventory: localhost,
-      playbook_names: [playbooks/oracle_join.yml]
+      playbook_names: [playbooks/oci_bootstrap.yml]
