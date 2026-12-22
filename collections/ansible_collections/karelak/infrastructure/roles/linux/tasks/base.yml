@@ -10,6 +10,7 @@
       - logrotate
       - python3-debian
       - mosh
+      - rsync
     state: present
     update_cache: true
 

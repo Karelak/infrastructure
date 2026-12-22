@@ -5,5 +5,8 @@
 - name: Import library tasks
   ansible.builtin.import_tasks: library.yml
 
+- name: Import migrate tasks
+  ansible.builtin.import_tasks: migrate.yml
+
 - name: Import ufw tasks
   ansible.builtin.import_tasks: ufw.yml

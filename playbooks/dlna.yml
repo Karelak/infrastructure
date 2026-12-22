@@ -1,0 +1,6 @@
+---
+- name: DLNA
+  hosts: grandparents
+  become: true
+  roles:
+    - karelak.infrastructure.dlna
