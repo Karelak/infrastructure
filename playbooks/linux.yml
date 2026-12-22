@@ -4,3 +4,4 @@
   become: true
   roles:
     - karelak.infrastructure.linux
+    - karelak.infrastructure.ufw

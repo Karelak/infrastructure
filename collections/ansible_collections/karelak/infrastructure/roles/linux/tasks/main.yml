@@ -4,6 +4,3 @@
 
 - name: Import autoupdate tasks
   ansible.builtin.import_tasks: autoupdate.yml
-
-- name: Import ufw tasks
-  ansible.builtin.import_tasks: ufw.yml
