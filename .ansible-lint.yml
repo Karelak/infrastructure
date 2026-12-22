@@ -6,9 +6,9 @@ exclude_paths:
   - .venv/
   - .github/
   - cloud-init/
-  - ansible/collections/ansible_collections/*.info/
-  - ansible/collections/ansible_collections/oracle/
-  - ansible/collections/ansible_collections/community/
+  - collections/ansible_collections/*.info/
+  - collections/ansible_collections/oracle/
+  - collections/ansible_collections/community/
 skip_list:
   - galaxy
 enable_list:
