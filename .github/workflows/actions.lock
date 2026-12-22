@@ -9,7 +9,6 @@ workflows:
     '.github/workflows/deploy.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
-        - 'gtrevorrow/oci-token-exchange-action@v2.0.0'
         - 'tailscale/github-action@v4.4.0'
 dependencies:
     'actions/checkout@v7.0.1':
@@ -22,11 +21,6 @@ dependencies:
         commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
-    'gtrevorrow/oci-token-exchange-action@v2.0.0':
-        ref: 'v2.0.0'
-        commit: 'sha1-e8b0200e63131e48bc425ea4abf99135201b1e40'
-        owner_id: 41638637
-        repo_id: 847864150
     'tailscale/github-action@v4.4.0':
         ref: 'v4.4.0'
         commit: 'sha1-064b10558093f38325e838ddea35486bdc6b1d5c'

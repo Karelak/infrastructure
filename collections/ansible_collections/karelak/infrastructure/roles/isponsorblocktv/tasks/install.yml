@@ -11,8 +11,7 @@
 
     - name: install | Template config
       vars:
-        isponsorblocktv_devices: >-
-          {{ isponsorblocktv_secret.secret_bundle.secret_bundle_content.content | b64decode | from_json }}
+        isponsorblocktv_devices: "{{ isponsorblocktv_secret.value | from_json }}"
       ansible.builtin.template:
         src: config.json.j2
         dest: "{{ isponsorblocktv_root }}/data/config.json"
