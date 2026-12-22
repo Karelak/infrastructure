@@ -1,0 +1,34 @@
+---
+- name: install | Configure iSponsorBlockTV
+  block:
+    - name: install | Create data directory
+      ansible.builtin.file:
+        path: "{{ isponsorblocktv_root }}/data"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: install | Template config
+      vars:
+        isponsorblocktv_devices: "{{ isponsorblocktv_secret.value | from_json }}"
+      ansible.builtin.template:
+        src: config.json.j2
+        dest: "{{ isponsorblocktv_root }}/data/config.json"
+        owner: root
+        group: root
+        mode: "0600"
+      no_log: true
+      notify: Restart iSponsorBlockTV
+
+    - name: install | Copy Compose file
+      ansible.builtin.copy:
+        src: compose.yml
+        dest: "{{ isponsorblocktv_root }}/compose.yml"
+        owner: root
+        group: root
+        mode: "0644"
+
+- name: install | Start iSponsorBlockTV
+  community.docker.docker_compose_v2:
+    project_src: "{{ isponsorblocktv_root }}"

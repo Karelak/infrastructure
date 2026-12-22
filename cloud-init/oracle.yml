@@ -1,10 +1,5 @@
 #cloud-config
 ---
-
-# Paste into the user data of a new OCI Ubuntu VM. It joins the tailnet, then
-# add the host to inventory.yml and site.yml does the rest.
-# Do not install ufw here: it removes the package that loads Oracle's firewall rules.
-
 users:
   - default
   - name: ansible

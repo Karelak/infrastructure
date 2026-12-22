@@ -5,7 +5,6 @@
   roles:
     - karelak.infrastructure.linux
 
-# Not on cloud hosts: ufw can stop Oracle's Ubuntu images from booting.
 - name: Firewall
   hosts: on_prem
   become: true
