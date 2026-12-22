@@ -3,6 +3,7 @@
 
 # Paste into the user data of a new OCI Ubuntu VM. It joins the tailnet, then
 # add the host to inventory.yml and site.yml does the rest.
+# Do not install ufw here: it removes the package that loads Oracle's firewall rules.
 
 users:
   - default
@@ -12,7 +13,7 @@ users:
     sudo: ALL=(ALL) NOPASSWD:ALL
 
 package_update: true
-packages: [git, python3-venv, ufw]
+packages: [git, python3-venv]
 
 ansible:
   install_method: distro
