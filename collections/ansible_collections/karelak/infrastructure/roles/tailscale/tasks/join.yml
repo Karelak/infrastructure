@@ -1,14 +1,6 @@
 ---
 - name: join | Join tailnet
-  block:
-    - name: join | Read Tailscale status
-      ansible.builtin.command: tailscale status --json
-      register: tailscale_status
-      changed_when: false
-      check_mode: false
-
-    - name: join | Join tailnet
-      ansible.builtin.command: tailscale up --auth-key={{ tailscale_authkey }} --advertise-tags=tag:server --ssh
-      no_log: true
-      changed_when: true
-      when: (tailscale_status.stdout | from_json).BackendState != 'Running'
+  ansible.builtin.command: tailscale up --auth-key={{ tailscale_authkey }} --advertise-tags=tag:server --ssh
+  no_log: true
+  changed_when: true
+  when: (ansible_facts['tailscale0'] | default({}))['ipv4'] is not defined
