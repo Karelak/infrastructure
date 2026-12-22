@@ -1,7 +1,13 @@
 ---
+- name: ufw | Check whether ufw is installed
+  ansible.builtin.stat:
+    path: /usr/sbin/ufw
+  register: tailscale_ufw
+
 - name: ufw | Allow Tailscale direct connections
   community.general.ufw:
     rule: allow
     port: 41641
     proto: udp
     comment: Tailscale direct connections
+  when: tailscale_ufw.stat.exists
