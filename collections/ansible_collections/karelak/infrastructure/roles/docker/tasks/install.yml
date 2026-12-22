@@ -5,10 +5,10 @@
       ansible.builtin.deb822_repository:
         name: docker
         types: deb
-        uris: https://download.docker.com/linux/debian
+        uris: https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}
         suites: "{{ ansible_facts['distribution_release'] }}"
         components: stable
-        signed_by: https://download.docker.com/linux/debian/gpg
+        signed_by: https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}/gpg
 
     - name: install | Create Docker config directory
       ansible.builtin.file:

@@ -1,6 +1,19 @@
 #cloud-config
 ---
 
+# Paste into the user data of a new OCI Ubuntu VM. It joins the tailnet, then
+# add the host to inventory.yml and site.yml does the rest.
+
+users:
+  - default
+  - name: ansible
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: ALL=(ALL) NOPASSWD:ALL
+
+package_update: true
+packages: [git, python3-venv, ufw]
+
 ansible:
   install_method: distro
   package_name: ansible
@@ -9,4 +22,5 @@ ansible:
       - [ansible-galaxy, collection, install, oracle.oci]
   pull:
     - url: https://github.com/karelak/infrastructure.git
-      playbook_names: [playbooks/bootstrap.yml]
+      inventory: localhost,
+      playbook_names: [playbooks/oracle_join.yml]
