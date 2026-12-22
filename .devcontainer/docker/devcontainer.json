@@ -3,17 +3,12 @@
     "dockerfile": "Dockerfile"
   },
   "containerEnv": {
-    "ANSIBLE_CONFIG": "${containerWorkspaceFolder}/ansible/ansible.cfg",
-    "CLAUDE_CONFIG_DIR": "/root/.claude"
+    "ANSIBLE_CONFIG": "${containerWorkspaceFolder}/ansible.cfg"
   },
-  "mounts": [
-    "source=claude-config,target=/root/.claude,type=volume",
-    "source=gh-config,target=/root/.config/gh,type=volume"
-  ],
   "containerUser": "root",
   "customizations": {
     "vscode": {
-      "extensions": ["redhat.ansible", "anthropic.claude-code"]
+      "extensions": ["redhat.ansible"]
     }
   },
   "name": "ansible-dev-container-docker",
