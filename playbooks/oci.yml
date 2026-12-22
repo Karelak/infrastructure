@@ -1,5 +1,4 @@
 ---
-# Hosts whose roles read secrets from OCI Vault.
 - name: OCI
   hosts: grandparents
   become: true

@@ -6,7 +6,6 @@ exclude_paths:
   - .venv/
   - .github/
   - cloud-init/
-  # Everything but karelak. There is no negation here, so match on the first letters.
   - collections/ansible_collections/[!k]*
   - collections/ansible_collections/k[!a]*
   - collections/ansible_collections/ka[!r]*

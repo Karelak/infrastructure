@@ -9,7 +9,6 @@
   community.crypto.openssl_privatekey:
     path: "{{ oci_config_dir }}/key.pem"
     size: 2048
-    mode: "0600"
 
 - name: login | Read session public key
   community.crypto.openssl_privatekey_info:
