@@ -1,0 +1,6 @@
+---
+- name: OCI bootstrap
+  hosts: localhost
+  connection: local
+  roles:
+    - karelak.infrastructure.oci_bootstrap
