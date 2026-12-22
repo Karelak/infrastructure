@@ -8,7 +8,7 @@
       check_mode: false
 
     - name: join | Join tailnet
-      ansible.builtin.command: tailscale up --auth-key={{ tailscale_authkey }} --ssh
+      ansible.builtin.command: tailscale up --auth-key={{ tailscale_authkey }} --advertise-tags=tag:server --ssh
       no_log: true
       changed_when: true
       when: (tailscale_status.stdout | from_json).BackendState != 'Running'
