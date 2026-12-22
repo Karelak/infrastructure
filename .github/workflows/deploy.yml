@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  ANSIBLE_CONFIG: ansible/ansible.cfg
+  ANSIBLE_CONFIG: ansible.cfg
   ANSIBLE_HOST_KEY_CHECKING: "False"
 
 jobs:
@@ -46,6 +46,6 @@ jobs:
           audience: ${{ secrets.TS_AUDIENCE }}
           tags: tag:ci
           use-cache: "true"
-      - run: ansible-playbook ansible/site.yml --limit "$LIMIT"
+      - run: ansible-playbook site.yml --limit "$LIMIT"
         env:
           LIMIT: ${{ inputs.limit || 'all' }}

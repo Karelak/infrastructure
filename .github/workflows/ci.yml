@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  ANSIBLE_CONFIG: ansible/ansible.cfg
+  ANSIBLE_CONFIG: ansible.cfg
 
 jobs:
   lockfile:
@@ -81,5 +81,5 @@ jobs:
           enable-cache: true
           activate-environment: true
       - run: uv sync --locked
-      - run: ansible-galaxy collection install -r ansible/collections/requirements.yml
+      - run: ansible-galaxy collection install -r collections/requirements.yml
       - run: ansible-lint
