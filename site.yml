@@ -11,8 +11,5 @@
 - name: Media server
   ansible.builtin.import_playbook: playbooks/media_server.yml
 
-- name: OCI
-  ansible.builtin.import_playbook: playbooks/oci.yml
-
 - name: SponsorBlock TV
   ansible.builtin.import_playbook: playbooks/isponsorblocktv.yml

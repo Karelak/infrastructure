@@ -1,6 +1,0 @@
----
-- name: Import login tasks
-  when: oci_github_token_url | length > 0
-  delegate_to: localhost
-  become: false
-  ansible.builtin.import_tasks: login.yml

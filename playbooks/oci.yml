@@ -1,6 +1,0 @@
----
-- name: OCI
-  hosts: grandparents
-  become: true
-  roles:
-    - karelak.infrastructure.oci
