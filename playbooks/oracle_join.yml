@@ -1,29 +1,6 @@
 ---
-- name: Join OCI instance to the tailnet
+- name: Oracle join
   hosts: localhost
   connection: local
-  pre_tasks:
-    - name: Install OCI SDK
-      ansible.builtin.pip:
-        name: oci
-        virtualenv: /opt/oci
-        virtualenv_command: python3 -m venv
-
-    - name: Read Tailscale OAuth client secret from Vault
-      vars:
-        ansible_python_interpreter: /opt/oci/bin/python
-      oracle.oci.oci_secrets_secret_bundle_facts:
-        auth_type: instance_principal
-        secret_id: ocid1.vaultsecret.oc1.uk-london-1.amaaaaaav7fjefiazyamq7elfpwwojxijivobtx6dgfce557ahgcdj55qy2a
-      register: oracle_join_secret
-      until: oracle_join_secret is succeeded
-      retries: 10
-      delay: 15
-      no_log: true
   roles:
-    - role: karelak.infrastructure.tailscale
-      vars:
-        # Nodes joined with an OAuth client are ephemeral by default.
-        tailscale_authkey: >-
-          {{ oracle_join_secret.secret_bundle.secret_bundle_content.content
-          | b64decode | trim }}?ephemeral=false&preauthorized=true
+    - karelak.infrastructure.oracle_join
