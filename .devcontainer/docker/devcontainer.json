@@ -3,7 +3,7 @@
     "dockerfile": "Dockerfile"
   },
   "containerEnv": {
-    "ANSIBLE_CONFIG": "${containerWorkspaceFolder}/ansible/ansible.cfg"
+    "ANSIBLE_CONFIG": "${containerWorkspaceFolder}/ansible.cfg"
   },
   "containerUser": "root",
   "customizations": {
