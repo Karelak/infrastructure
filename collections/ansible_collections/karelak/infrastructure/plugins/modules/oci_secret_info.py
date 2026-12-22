@@ -1,59 +1,6 @@
 #!/usr/bin/python
 from __future__ import annotations
 
-DOCUMENTATION = r"""
----
-module: oci_secret_info
-short_description: Read a secret from OCI Vault
-description:
-  - Reads the current version of a secret from OCI Vault.
-  - Logs in with a GitHub Actions OIDC token when O(client_id) is set, and with C(~/.oci/config) otherwise.
-author:
-  - Kaarel Part (@Karelak)
-requirements:
-  - oci
-options:
-  secret_id:
-    description: OCID of the secret.
-    type: str
-    required: true
-  domain_url:
-    description:
-      - URL of the OCI identity domain.
-      - Defaults to the E(OCI_DOMAIN_URL) environment variable.
-    type: str
-  client_id:
-    description:
-      - Client ID of the OCI app that exchanges the token.
-      - Defaults to the E(OCI_CLIENT_ID) environment variable.
-    type: str
-  client_secret:
-    description:
-      - Client secret of the OCI app that exchanges the token.
-      - Defaults to the E(OCI_CLIENT_SECRET) environment variable.
-    type: str
-attributes:
-  check_mode:
-    description: Can run in check mode without making changes.
-    support: full
-"""
-
-EXAMPLES = r"""
-- name: Read a secret
-  karelak.infrastructure.oci_secret_info:
-    secret_id: ocid1.vaultsecret.oc1.uk-london-1.example
-  delegate_to: localhost
-  register: result
-  no_log: true
-"""
-
-RETURN = r"""
-value:
-  description: Decoded content of the secret.
-  returned: success
-  type: str
-"""
-
 import base64
 import json
 import os
@@ -74,7 +21,9 @@ except ImportError:
 def github_token():
     response = open_url(
         os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=oci",
-        headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]},
+        headers={
+            "Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
+        },
     )
     return json.load(response)["value"]
 
@@ -95,7 +44,9 @@ def main():
             secret_id=dict(type="str", required=True),
             domain_url=dict(type="str", fallback=(env_fallback, ["OCI_DOMAIN_URL"])),
             client_id=dict(type="str", fallback=(env_fallback, ["OCI_CLIENT_ID"])),
-            client_secret=dict(type="str", no_log=True, fallback=(env_fallback, ["OCI_CLIENT_SECRET"])),
+            client_secret=dict(
+                type="str", no_log=True, fallback=(env_fallback, ["OCI_CLIENT_SECRET"])
+            ),
         ),
         required_together=[("domain_url", "client_id", "client_secret")],
         supports_check_mode=True,
@@ -104,9 +55,16 @@ def main():
         module.fail_json(msg=missing_required_lib("oci"), exception=OCI_IMPORT_ERROR)
 
     try:
-        bundle = secrets_client(module.params).get_secret_bundle(module.params["secret_id"]).data
+        bundle = (
+            secrets_client(module.params)
+            .get_secret_bundle(module.params["secret_id"])
+            .data
+        )
     except Exception as error:
-        module.fail_json(msg="Could not read the secret: " + to_native(error), exception=traceback.format_exc())
+        module.fail_json(
+            msg="Could not read the secret: " + to_native(error),
+            exception=traceback.format_exc(),
+        )
 
     content = bundle.secret_bundle_content.content
     module.exit_json(changed=False, value=base64.b64decode(content).decode())
