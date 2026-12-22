@@ -6,29 +6,29 @@
 
 - name: library | Add users to media group
   ansible.builtin.user:
-    name: "{{ media_server_user }}"
+    name: "{{ dlna_user }}"
     groups: media
     append: true
   loop:
     - "{{ ansible_user }}"
     - minidlna
   loop_control:
-    loop_var: media_server_user
+    loop_var: dlna_user
   notify: Restart MiniDLNA
 
 - name: library | Create media directories
   ansible.builtin.file:
-    path: "{{ media_server_dir }}"
+    path: "{{ dlna_dir }}"
     state: directory
     owner: root
     group: media
     mode: "2775"
   loop:
-    - "{{ media_server_root }}"
-    - "{{ media_server_root }}/Music"
-    - "{{ media_server_root }}/Pictures"
-    - "{{ media_server_root }}/Video"
-    - "{{ media_server_root }}/Video/Movies"
-    - "{{ media_server_root }}/Video/TV"
+    - "{{ dlna_root }}"
+    - "{{ dlna_root }}/Music"
+    - "{{ dlna_root }}/Pictures"
+    - "{{ dlna_root }}/Video"
+    - "{{ dlna_root }}/Video/Movies"
+    - "{{ dlna_root }}/Video/TV"
   loop_control:
-    loop_var: media_server_dir
+    loop_var: dlna_dir
