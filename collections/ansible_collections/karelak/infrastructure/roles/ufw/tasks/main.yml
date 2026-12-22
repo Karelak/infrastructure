@@ -1,40 +1,6 @@
 ---
-- name: Install ufw
-  ansible.builtin.apt:
-    name: ufw
-    state: present
+- name: Import install tasks
+  ansible.builtin.import_tasks: install.yml
 
-- name: Allow SSH
-  community.general.ufw:
-    rule: limit
-    port: ssh
-    proto: tcp
-    comment: SSH
-
-- name: Allow mosh
-  community.general.ufw:
-    rule: allow
-    port: 60000:61000
-    proto: udp
-    comment: mosh
-
-- name: Allow all traffic on Tailscale interface
-  community.general.ufw:
-    rule: allow
-    direction: in
-    interface: tailscale0
-    comment: Tailscale interface
-
-- name: Deny incoming by default
-  community.general.ufw:
-    default: deny
-    direction: incoming
-
-- name: Allow outgoing by default
-  community.general.ufw:
-    default: allow
-    direction: outgoing
-
-- name: Enable ufw
-  community.general.ufw:
-    state: enabled
+- name: Import rules tasks
+  ansible.builtin.import_tasks: rules.yml
