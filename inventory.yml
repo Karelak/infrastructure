@@ -1,7 +1,11 @@
 ---
 all:
-  hosts:
-    homeserver:
-    grandparents:
+  children:
+    on_prem:
+      hosts:
+        homeserver:
+        grandparents:
+    cloud:
+      hosts: {}
   vars:
     ansible_user: ansible
