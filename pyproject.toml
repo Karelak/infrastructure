@@ -6,7 +6,7 @@ dependencies = ["ansible==14.7.0"]
 
 [dependency-groups]
 dev = [
-    "actionlint-py>=1.7.12.25",
+    "actionlint-py>=1.7.9.24",
     "ansible-lint",
     "zizmor>=1.33.1",
 ]
