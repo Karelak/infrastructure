@@ -1,16 +1,13 @@
 ---
 - name: install | Configure iSponsorBlockTV
   block:
-    - name: install | Create iSponsorBlockTV directories
+    - name: install | Create data directory
       ansible.builtin.file:
-        path: "{{ item }}"
+        path: "{{ isponsorblocktv_root }}/data"
         state: directory
         owner: root
         group: root
         mode: "0755"
-      loop:
-        - "{{ isponsorblocktv_root }}"
-        - "{{ isponsorblocktv_root }}/data"
 
     - name: install | Template config
       vars:

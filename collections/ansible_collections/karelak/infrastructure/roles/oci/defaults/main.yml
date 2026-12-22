@@ -3,7 +3,6 @@ oci_client_id: "{{ lookup('env', 'OCI_CLIENT_ID') }}"
 oci_client_secret: "{{ lookup('env', 'OCI_CLIENT_SECRET') }}"
 oci_domain_url: "{{ lookup('env', 'OCI_DOMAIN_URL') }}"
 oci_tenancy: "{{ lookup('env', 'OCI_TENANCY') }}"
-oci_region: uk-london-1
 oci_config_dir: "{{ lookup('env', 'HOME') }}/.oci"
 oci_github_token_url: "{{ lookup('env', 'ACTIONS_ID_TOKEN_REQUEST_URL') }}"
 oci_github_token: "{{ lookup('env', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN') }}"

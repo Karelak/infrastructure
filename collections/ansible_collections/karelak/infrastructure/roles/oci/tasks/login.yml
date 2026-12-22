@@ -17,7 +17,7 @@
         path: "{{ oci_config_dir }}/key.pem"
       register: oci_key
 
-- name: login | Get session token
+- name: login | Log in to OCI
   no_log: true
   block:
     - name: login | Get GitHub OIDC token
@@ -42,17 +42,7 @@
           subject_token: "{{ oci_github.json.value }}"
           subject_token_type: jwt
       register: oci_session
-      failed_when: false
 
-- name: login | Check that OCI accepted the token
-  ansible.builtin.assert:
-    that: oci_session.json.token is defined
-    fail_msg: "{{ (oci_session.json | default({})).error_description | default('No response from OCI') }}"
-    quiet: true
-
-- name: login | Save session
-  no_log: true
-  block:
     - name: login | Save session token
       ansible.builtin.copy:
         content: "{{ oci_session.json.token }}"
