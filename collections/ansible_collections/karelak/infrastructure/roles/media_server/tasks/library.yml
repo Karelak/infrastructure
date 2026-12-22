@@ -24,11 +24,11 @@
     group: media
     mode: "2775"
   loop:
-    - /srv/media
-    - /srv/media/Music
-    - /srv/media/Pictures
-    - /srv/media/Video
-    - /srv/media/Video/Movies
-    - /srv/media/Video/TV
+    - "{{ media_server_root }}"
+    - "{{ media_server_root }}/Music"
+    - "{{ media_server_root }}/Pictures"
+    - "{{ media_server_root }}/Video"
+    - "{{ media_server_root }}/Video/Movies"
+    - "{{ media_server_root }}/Video/TV"
   loop_control:
     loop_var: media_server_dir
