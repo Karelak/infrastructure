@@ -25,10 +25,10 @@
     mode: "2775"
   loop:
     - "{{ dlna_root }}"
-    - "{{ dlna_root }}/Music"
-    - "{{ dlna_root }}/Pictures"
-    - "{{ dlna_root }}/Video"
-    - "{{ dlna_root }}/Video/Movies"
-    - "{{ dlna_root }}/Video/TV"
+    - "{{ dlna_root }}/media"
+    - "{{ dlna_root }}/media/movies"
+    - "{{ dlna_root }}/media/music"
+    - "{{ dlna_root }}/media/pictures"
+    - "{{ dlna_root }}/media/tv"
   loop_control:
     loop_var: dlna_dir

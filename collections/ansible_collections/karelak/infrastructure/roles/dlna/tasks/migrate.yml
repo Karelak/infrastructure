@@ -1,0 +1,33 @@
+---
+- name: migrate | Check for the old library
+  ansible.builtin.stat:
+    path: /srv/media
+  register: dlna_old_library
+
+- name: migrate | Move the old library
+  when: dlna_old_library.stat.exists
+  block:
+    - name: migrate | Hardlink files into the new library
+      ansible.posix.synchronize:
+        src: /srv/media/{{ dlna_move.src }}/
+        dest: "{{ dlna_root }}/media/{{ dlna_move.dest }}/"
+        link_dest:
+          - /srv/media/{{ dlna_move.src }}
+      delegate_to: "{{ inventory_hostname }}"
+      loop:
+        - src: Video/Movies
+          dest: movies
+        - src: Video/TV
+          dest: tv
+        - src: Music
+          dest: music
+        - src: Pictures
+          dest: pictures
+      loop_control:
+        loop_var: dlna_move
+
+    - name: migrate | Remove the old library
+      ansible.builtin.file:
+        path: /srv/media
+        state: absent
+      notify: Restart MiniDLNA
