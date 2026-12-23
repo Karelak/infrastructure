@@ -1,0 +1,6 @@
+---
+samba_path: /srv/data/media
+samba_user: media
+samba_networks:
+  - "{{ ansible_facts['default_ipv4']['network'] }}/{{ ansible_facts['default_ipv4']['prefix'] }}"
+  - fe80::/10

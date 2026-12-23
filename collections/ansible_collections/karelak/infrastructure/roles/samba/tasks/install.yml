@@ -1,0 +1,39 @@
+---
+- name: install | Install Samba and network discovery
+  ansible.builtin.apt:
+    name:
+      - avahi-daemon
+      - samba
+      - wsdd2
+    state: present
+    update_cache: true
+
+- name: install | Create share user
+  ansible.builtin.user:
+    name: "{{ samba_user }}"
+    group: media
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+
+- name: install | Configure Samba
+  ansible.builtin.template:
+    src: smb.conf.j2
+    dest: /etc/samba/smb.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: testparm -s %s
+  notify: Restart Samba
+
+- name: install | Start Samba and network discovery
+  ansible.builtin.systemd_service:
+    name: "{{ samba_service }}"
+    enabled: true
+    state: started
+  loop:
+    - avahi-daemon
+    - smbd
+    - wsdd2
+  loop_control:
+    loop_var: samba_service

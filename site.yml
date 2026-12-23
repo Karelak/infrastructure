@@ -11,5 +11,8 @@
 - name: DLNA
   ansible.builtin.import_playbook: playbooks/dlna.yml
 
+- name: Samba
+  ansible.builtin.import_playbook: playbooks/samba.yml
+
 - name: SponsorBlock TV
   ansible.builtin.import_playbook: playbooks/isponsorblocktv.yml
