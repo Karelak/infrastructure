@@ -1,0 +1,22 @@
+---
+- name: ufw | Allow SMB and WS-Discovery from the local network
+  community.general.ufw:
+    rule: allow
+    port: 445,3702
+    proto: tcp
+    from_ip: "{{ samba_network }}"
+    comment: Samba
+  loop: "{{ samba_networks }}"
+  loop_control:
+    loop_var: samba_network
+
+- name: ufw | Allow WS-Discovery and LLMNR from the local network
+  community.general.ufw:
+    rule: allow
+    port: 3702,5355
+    proto: udp
+    from_ip: "{{ samba_network }}"
+    comment: Samba discovery
+  loop: "{{ samba_networks }}"
+  loop_control:
+    loop_var: samba_network
