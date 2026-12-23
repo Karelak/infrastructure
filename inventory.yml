@@ -9,3 +9,4 @@ all:
       hosts: {}
   vars:
     ansible_user: ansible
+    oci_vault_id: ocid1.vault.oc1.uk-london-1.REPLACE_ME

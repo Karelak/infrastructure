@@ -5,6 +5,9 @@
 - name: Tailscale
   ansible.builtin.import_playbook: playbooks/tailscale.yml
 
+- name: Cloudflared
+  ansible.builtin.import_playbook: playbooks/cloudflared.yml
+
 - name: Docker
   ansible.builtin.import_playbook: playbooks/docker.yml
 

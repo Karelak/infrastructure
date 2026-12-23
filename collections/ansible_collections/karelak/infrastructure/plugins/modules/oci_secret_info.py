@@ -34,14 +34,15 @@ def secrets_client(params):
     signer = oci.auth.signers.TokenExchangeSigner(
         github_token, params["domain_url"], params["client_id"], params["client_secret"]
     )
-    region = params["secret_id"].split(".")[3]
+    region = params["vault_id"].split(".")[3]
     return oci.secrets.SecretsClient({"region": region}, signer=signer)
 
 
 def main():
     module = AnsibleModule(
         argument_spec={
-            "secret_id": {"required": True},
+            "name": {"required": True},
+            "vault_id": {"required": True},
             "domain_url": {
                 "fallback": (env_fallback, ["OCI_DOMAIN_URL"]),
             },
@@ -60,7 +61,7 @@ def main():
     try:
         bundle = (
             secrets_client(module.params)
-            .get_secret_bundle(module.params["secret_id"])
+            .get_secret_bundle_by_name(module.params["name"], module.params["vault_id"])
             .data
         )
     except (OSError, oci.exceptions.ClientError, oci.exceptions.ServiceError) as error:
