@@ -1,6 +1,6 @@
 [global]
 disable netbios = yes
-hosts allow = {{ samba_networks | join(' ') }}
+hosts allow = {{ samba_networks | join(' ') }} 100.64.0.0/10 fd7a:115c:a1e0::/48
 vfs objects = catia fruit streams_xattr
 fruit:metadata = stream
 fruit:nfs_aces = no
