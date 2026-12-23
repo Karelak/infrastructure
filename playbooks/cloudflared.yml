@@ -1,0 +1,6 @@
+---
+- name: Cloudflared
+  hosts: homeserver
+  become: true
+  roles:
+    - karelak.infrastructure.cloudflared

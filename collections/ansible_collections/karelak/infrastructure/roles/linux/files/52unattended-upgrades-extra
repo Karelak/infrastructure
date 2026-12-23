@@ -3,4 +3,5 @@ Unattended-Upgrade::Origins-Pattern {
         "origin=Debian,codename=${distro_codename}-updates";
         "origin=Tailscale";
         "origin=Docker";
+        "origin=cloudflared";
 };

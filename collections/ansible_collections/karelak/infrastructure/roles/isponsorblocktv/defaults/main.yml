@@ -1,4 +1,3 @@
 ---
-isponsorblocktv_secret_id: >-
-  ocid1.vaultsecret.oc1.uk-london-1.amaaaaaav7fjefiastsvmiedjwrredo5heo57pdb65bvedaouwhjn2jgwp4a
+isponsorblocktv_secret_name: "{{ inventory_hostname }}.isponsorblocktv.devices"
 isponsorblocktv_root: /opt/isponsorblocktv
