@@ -40,6 +40,7 @@ jobs:
           enable-cache: true
           activate-environment: true
       - run: uv sync --locked --no-dev
+      - run: ansible-galaxy collection install -r collections/requirements.yml
       - uses: tailscale/github-action@v4.4.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
