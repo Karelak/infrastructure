@@ -46,9 +46,14 @@ jobs:
           audience: ${{ secrets.TS_AUDIENCE }}
           tags: tag:ci
           use-cache: "true"
+      - uses: gtrevorrow/oci-token-exchange-action@v2.0.0
+        with:
+          oidc_client_identifier: ${{ secrets.OCI_CLIENT_ID }}:${{ secrets.OCI_CLIENT_SECRET }}
+          domain_base_url: ${{ secrets.OCI_DOMAIN_URL }}
+          oci_tenancy: ${{ secrets.OCI_TENANCY }}
+          oci_region: uk-london-1
+          oidc_audience: oci
       - run: ansible-playbook site.yml --limit "$LIMIT"
         env:
           LIMIT: ${{ inputs.limit || 'all' }}
-          OCI_CLIENT_ID: ${{ secrets.OCI_CLIENT_ID }}
-          OCI_CLIENT_SECRET: ${{ secrets.OCI_CLIENT_SECRET }}
-          OCI_DOMAIN_URL: ${{ secrets.OCI_DOMAIN_URL }}
+          OCI_ANSIBLE_AUTH_TYPE: security_token
