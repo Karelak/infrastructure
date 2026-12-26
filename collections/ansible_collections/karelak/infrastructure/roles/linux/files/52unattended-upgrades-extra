@@ -5,3 +5,5 @@ Unattended-Upgrade::Origins-Pattern {
         "origin=Docker";
         "origin=cloudflared";
 };
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:00";
