@@ -12,11 +12,10 @@
     }
   },
   "name": "ansible-dev-container-docker",
-  "runArgs": [
-    "--privileged",
-    "--device",
-    "/dev/fuse",
-    "--hostname=ansible-dev-container"
-  ],
-  "updateRemoteUserUID": true
+  "runArgs": ["--hostname=ansible-dev-container"],
+  "updateRemoteUserUID": true,
+  "postCreateCommand": "uv sync && uv run ansible-galaxy collection install -r collections/requirements.yml",
+  "remoteEnv": {
+    "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}"
+  }
 }

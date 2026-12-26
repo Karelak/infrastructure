@@ -1,7 +1,7 @@
 ---
 services:
   isponsorblocktv:
-    image: ghcr.io/dmunozv04/isponsorblocktv:latest
+    image: ghcr.io/dmunozv04/isponsorblocktv:v2.11.0
     pull_policy: always
     container_name: isponsorblocktv
     restart: unless-stopped
