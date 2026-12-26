@@ -1,7 +1,10 @@
 // Sources added on top of Debian's defaults in 50unattended-upgrades.
 Unattended-Upgrade::Origins-Pattern {
         "origin=Debian,codename=${distro_codename}-updates";
+        "origin=Ubuntu,archive=${distro_codename}-updates";
         "origin=Tailscale";
         "origin=Docker";
         "origin=cloudflared";
 };
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:00";

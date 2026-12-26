@@ -20,3 +20,19 @@ updates:
     groups:
       python:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
+  - package-ecosystem: docker-compose
+    directories:
+      - /collections/ansible_collections/karelak/infrastructure/roles/*/files
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      n8n:
+        patterns: ["n8nio/*"]
+    ignore:
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "mariadb"
+        update-types: ["version-update:semver-major"]
