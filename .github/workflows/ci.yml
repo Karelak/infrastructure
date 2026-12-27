@@ -87,7 +87,6 @@ jobs:
             collections/ansible_collections/*
             !collections/ansible_collections/karelak
           key: ansible-collections-${{ hashFiles('collections/requirements.yml') }}
-      - run: ansible-galaxy collection install git+https://github.com/oracle/oci-ansible-collection.git,92eb46fcc599d1a74bb83a24eee381065f20dd5b
       - run: ansible-galaxy collection install -r collections/requirements.yml
       - run: ansible-lint
 
