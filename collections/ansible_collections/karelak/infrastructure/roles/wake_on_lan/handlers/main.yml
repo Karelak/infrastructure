@@ -1,0 +1,11 @@
+---
+- name: Reload udev
+  ansible.builtin.systemd_service:
+    name: systemd-udevd
+    state: reloaded
+
+- name: Trigger udev
+  ansible.builtin.command: >-
+    udevadm trigger --settle --action=add
+    /sys/class/net/{{ ansible_facts['default_ipv4']['interface'] }}
+  changed_when: true

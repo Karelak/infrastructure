@@ -1,0 +1,11 @@
+---
+- name: install | Enable Wake-on-LAN
+  ansible.builtin.copy:
+    src: 10-wake-on-lan.link
+    dest: /etc/systemd/network/10-wake-on-lan.link
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Reload udev
+    - Trigger udev

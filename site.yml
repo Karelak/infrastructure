@@ -19,3 +19,6 @@
 
 - name: SponsorBlock TV
   ansible.builtin.import_playbook: playbooks/isponsorblocktv.yml
+
+- name: Wake-on-LAN
+  ansible.builtin.import_playbook: playbooks/wake_on_lan.yml
