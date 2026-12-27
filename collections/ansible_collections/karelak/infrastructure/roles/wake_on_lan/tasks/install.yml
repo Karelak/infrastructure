@@ -1,4 +1,10 @@
 ---
+- name: install | Install ethtool
+  ansible.builtin.apt:
+    name: ethtool
+    state: present
+    update_cache: true
+
 - name: install | Enable Wake-on-LAN
   ansible.builtin.copy:
     src: 10-wake-on-lan.link
