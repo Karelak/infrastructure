@@ -40,6 +40,12 @@ jobs:
           enable-cache: true
           activate-environment: true
       - run: uv sync --locked --no-dev
+      - uses: actions/cache@v6.1.0
+        with:
+          path: |
+            collections/ansible_collections/*
+            !collections/ansible_collections/karelak
+          key: ansible-collections-${{ hashFiles('collections/requirements.yml') }}
       - run: ansible-galaxy collection install -r collections/requirements.yml
       - uses: tailscale/github-action@v4.4.0
         with:
