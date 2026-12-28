@@ -16,7 +16,7 @@ ansible:
   package_name: ansible
   galaxy:
     actions:
-      - [ansible-galaxy, collection, install, oracle.oci]
+      - [ansible-galaxy, collection, install, "git+https://github.com/oracle/oci-ansible-collection.git,v5.5.0"]
   pull:
     - url: https://github.com/karelak/infrastructure.git
       inventory: localhost,
