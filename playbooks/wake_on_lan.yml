@@ -1,6 +1,0 @@
----
-- name: Wake-on-LAN
-  hosts: grandparents
-  become: true
-  roles:
-    - karelak.infrastructure.wake_on_lan

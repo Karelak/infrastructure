@@ -1,6 +1,7 @@
 ---
-- name: DLNA
+- name: Storage
   hosts: grandparents
   become: true
   roles:
     - karelak.infrastructure.dlna
+    - karelak.infrastructure.samba

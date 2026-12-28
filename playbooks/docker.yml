@@ -1,6 +1,0 @@
----
-- name: Docker
-  hosts: all
-  become: true
-  roles:
-    - karelak.infrastructure.docker

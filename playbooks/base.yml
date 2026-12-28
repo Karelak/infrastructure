@@ -1,0 +1,36 @@
+---
+- name: Linux
+  hosts: all
+  become: true
+  roles:
+    - karelak.infrastructure.linux
+
+- name: Firewall
+  hosts: on_prem
+  become: true
+  roles:
+    - karelak.infrastructure.ufw
+
+- name: Tailscale
+  hosts: all
+  become: true
+  roles:
+    - karelak.infrastructure.tailscale
+
+- name: Docker
+  hosts: all
+  become: true
+  roles:
+    - karelak.infrastructure.docker
+
+- name: Cloudflared
+  hosts: homeserver
+  become: true
+  roles:
+    - karelak.infrastructure.cloudflared
+
+- name: Wake-on-LAN
+  hosts: grandparents
+  become: true
+  roles:
+    - karelak.infrastructure.wake_on_lan

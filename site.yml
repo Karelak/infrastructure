@@ -1,24 +1,9 @@
 ---
-- name: Linux
-  ansible.builtin.import_playbook: playbooks/linux.yml
+- name: Base
+  ansible.builtin.import_playbook: playbooks/base.yml
 
-- name: Tailscale
-  ansible.builtin.import_playbook: playbooks/tailscale.yml
+- name: Storage
+  ansible.builtin.import_playbook: playbooks/storage.yml
 
-- name: Cloudflared
-  ansible.builtin.import_playbook: playbooks/cloudflared.yml
-
-- name: Docker
-  ansible.builtin.import_playbook: playbooks/docker.yml
-
-- name: DLNA
-  ansible.builtin.import_playbook: playbooks/dlna.yml
-
-- name: Samba
-  ansible.builtin.import_playbook: playbooks/samba.yml
-
-- name: SponsorBlock TV
-  ansible.builtin.import_playbook: playbooks/isponsorblocktv.yml
-
-- name: Wake-on-LAN
-  ansible.builtin.import_playbook: playbooks/wake_on_lan.yml
+- name: Stacks
+  ansible.builtin.import_playbook: playbooks/stacks.yml

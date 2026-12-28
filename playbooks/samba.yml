@@ -1,6 +1,0 @@
----
-- name: Samba
-  hosts: grandparents
-  become: true
-  roles:
-    - karelak.infrastructure.samba
