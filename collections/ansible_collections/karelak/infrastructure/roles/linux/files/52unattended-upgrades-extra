@@ -5,6 +5,7 @@ Unattended-Upgrade::Origins-Pattern {
         "origin=Tailscale";
         "origin=Docker";
         "origin=cloudflared";
+        "origin=cloudsmith/caddy/stable";
 };
 Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-Time "04:00";
