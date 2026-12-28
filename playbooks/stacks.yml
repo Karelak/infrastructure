@@ -1,5 +1,5 @@
 ---
-- name: Stacks
+- name: SponsorBlock TV
   hosts: grandparents
   become: true
   roles:
