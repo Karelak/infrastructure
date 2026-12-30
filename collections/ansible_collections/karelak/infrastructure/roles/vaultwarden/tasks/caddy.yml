@@ -1,0 +1,14 @@
+---
+- name: caddy | Template site
+  vars:
+    vaultwarden_dotenv: "{{ vaultwarden_secret.secret_bundle.secret_bundle_content.content | b64decode }}"
+    vaultwarden_env: "{{ dict(vaultwarden_dotenv.splitlines() | select('contains', '=') | map('split', '=', 1)) }}"
+  ansible.builtin.template:
+    src: vaultwarden.caddy.j2
+    dest: /etc/caddy/sites/vaultwarden.caddy
+    owner: root
+    group: root
+    mode: "0644"
+    validate: caddy validate --adapter caddyfile --config %s
+  no_log: true
+  notify: Reload Caddy

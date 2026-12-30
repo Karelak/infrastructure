@@ -1,5 +1,5 @@
 ---
-- name: Restart iSponsorBlockTV
-  community.docker.docker_compose_v2:
-    project_src: "{{ isponsorblocktv_root }}"
-    state: restarted
+- name: Reload Caddy
+  ansible.builtin.systemd_service:
+    name: caddy
+    state: reloaded
