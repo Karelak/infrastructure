@@ -1,35 +1,31 @@
 ---
-- name: install | Configure iSponsorBlockTV
+- name: install | Configure Vaultwarden
   block:
-    - name: install | Create data directory
+    - name: install | Create directory
       ansible.builtin.file:
-        path: "{{ isponsorblocktv_root }}/data"
+        path: "{{ vaultwarden_root }}"
         state: directory
         owner: root
         group: root
         mode: "0755"
 
-    - name: install | Template config
-      vars:
-        isponsorblocktv_devices: >-
-          {{ isponsorblocktv_secret.secret_bundle.secret_bundle_content.content | b64decode | from_json }}
-      ansible.builtin.template:
-        src: config.json.j2
-        dest: "{{ isponsorblocktv_root }}/data/config.json"
+    - name: install | Copy environment
+      ansible.builtin.copy:
+        content: "{{ vaultwarden_secret.secret_bundle.secret_bundle_content.content | b64decode }}"
+        dest: "{{ vaultwarden_root }}/.env"
         owner: root
         group: root
         mode: "0600"
       no_log: true
-      notify: Restart iSponsorBlockTV
 
     - name: install | Copy Compose file
       ansible.builtin.copy:
         src: compose.yml
-        dest: "{{ isponsorblocktv_root }}/compose.yml"
+        dest: "{{ vaultwarden_root }}/compose.yml"
         owner: root
         group: root
         mode: "0644"
 
-- name: install | Start iSponsorBlockTV
+- name: install | Start Vaultwarden
   community.docker.docker_compose_v2:
-    project_src: "{{ isponsorblocktv_root }}"
+    project_src: "{{ vaultwarden_root }}"
