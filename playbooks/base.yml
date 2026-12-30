@@ -29,6 +29,12 @@
   roles:
     - karelak.infrastructure.cloudflared
 
+- name: Caddy
+  hosts: homeserver
+  become: true
+  roles:
+    - karelak.infrastructure.caddy
+
 - name: Wake-on-LAN
   hosts: grandparents
   become: true
