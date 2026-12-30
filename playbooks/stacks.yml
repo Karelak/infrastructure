@@ -4,3 +4,9 @@
   become: true
   roles:
     - karelak.infrastructure.isponsorblocktv
+
+- name: Vaultwarden
+  hosts: homeserver
+  become: true
+  roles:
+    - karelak.infrastructure.vaultwarden
