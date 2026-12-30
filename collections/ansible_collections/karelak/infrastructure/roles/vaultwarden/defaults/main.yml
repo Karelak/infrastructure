@@ -1,0 +1,3 @@
+---
+isponsorblocktv_secret_name: "{{ inventory_hostname }}.isponsorblocktv.devices"
+isponsorblocktv_root: /opt/isponsorblocktv
