@@ -1,5 +1,0 @@
-http://{{ vaultwarden_env.DOMAIN | urlsplit('hostname') }} {
-	reverse_proxy 127.0.0.1:83 {
-		header_up X-Real-IP {header.CF-Connecting-IP}
-	}
-}

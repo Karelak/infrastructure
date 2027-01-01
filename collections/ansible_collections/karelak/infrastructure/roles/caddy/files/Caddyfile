@@ -1,5 +1,1 @@
-{
-	default_bind 127.0.0.1
-}
-
 import /etc/caddy/sites/*.caddy
