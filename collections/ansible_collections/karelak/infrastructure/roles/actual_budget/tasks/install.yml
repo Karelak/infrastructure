@@ -1,9 +1,17 @@
 ---
 - name: install | Configure Actual Budget
   block:
+    - name: install | Create config directory
+      ansible.builtin.file:
+        path: "{{ actual_budget_root }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
     - name: install | Create data directory
       ansible.builtin.file:
-        path: "{{ actual_budget_root }}/data"
+        path: /srv/actual-budget
         state: directory
         owner: root
         group: root
