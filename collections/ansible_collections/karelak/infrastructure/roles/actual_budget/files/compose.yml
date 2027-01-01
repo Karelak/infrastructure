@@ -16,7 +16,7 @@ services:
       - 127.0.0.1:5006:5006
     restart: unless-stopped
     volumes:
-      - /srv/actual-budget:/data
+      - ./data:/data
   backup:
     environment:
       AGE_PASSPHRASE: ${AGE_PASSPHRASE}
@@ -30,5 +30,5 @@ services:
     image: offen/docker-volume-backup:v2.52.0
     restart: unless-stopped
     volumes:
-      - /srv/actual-budget:/backup/data:ro
+      - ./data:/backup/data:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro

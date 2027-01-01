@@ -13,7 +13,7 @@ services:
     image: offen/docker-volume-backup:v2.52.0
     restart: unless-stopped
     volumes:
-      - /srv/vaultwarden:/backup/data:ro
+      - ./data:/backup/data:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
   vaultwarden:
     environment:
@@ -39,4 +39,4 @@ services:
       - 127.0.0.1:83:80
     restart: unless-stopped
     volumes:
-      - /srv/vaultwarden:/data
+      - ./data:/data
