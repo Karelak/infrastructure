@@ -6,7 +6,7 @@
     - karelak.infrastructure.isponsorblocktv
 
 - name: Vaultwarden
-  hosts: homeserver
+  hosts: instance-01
   become: true
   roles:
     - karelak.infrastructure.vaultwarden

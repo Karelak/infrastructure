@@ -6,7 +6,8 @@ all:
         homeserver:
         grandparents:
     cloud:
-      hosts: {}
+      hosts:
+        instance-01:
   vars:
     ansible_user: ansible
     oci_vault_id: ocid1.vault.oc1.uk-london-1.ervqf3xpaad5m.abwgiljrhepsl5qykfgrsrcqfjq6rymn2qoyjwjf7gxl72ym5bzaysz5to7q
