@@ -23,8 +23,8 @@
   when: "'0.0.0.0/0' not in tailscale_prefs.stdout"
 
 - name: routes | Advertise subnet
-  ansible.builtin.command: tailscale set --advertise-routes={{ tailscale_subnet }}
+  ansible.builtin.command: tailscale set --advertise-routes={{ tailscale_advertised_subnet }}
   changed_when: true
   when:
-    - tailscale_subnet is defined
-    - tailscale_subnet not in tailscale_prefs.stdout
+    - tailscale_advertised_subnet is defined
+    - tailscale_advertised_subnet not in tailscale_prefs.stdout
