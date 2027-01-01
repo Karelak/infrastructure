@@ -5,5 +5,8 @@
 - name: Import secret tasks
   ansible.builtin.import_tasks: secret.yml
 
+- name: Import token tasks
+  ansible.builtin.import_tasks: token.yml
+
 - name: Import tunnel tasks
   ansible.builtin.import_tasks: tunnel.yml

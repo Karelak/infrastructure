@@ -1,2 +1,3 @@
 ---
-cloudflared_secret_name: "{{ inventory_hostname }}.cloudflared.token"
+cloudflared_secret_name: cloudflare
+cloudflared_api: https://api.cloudflare.com/client/v4/accounts/6b63ba8ab4c86aaf7164ec055d2b8823/cfd_tunnel

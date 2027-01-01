@@ -1,0 +1,33 @@
+---
+- name: token | Get tunnel token
+  delegate_to: localhost
+  become: false
+  no_log: true
+  module_defaults:
+    ansible.builtin.uri:
+      headers:
+        Authorization: Bearer {{ cloudflared_secret.secret_bundle.secret_bundle_content.content | b64decode }}
+  block:
+    - name: token | Find tunnel
+      ansible.builtin.uri:
+        url: "{{ cloudflared_api }}?name={{ inventory_hostname }}&is_deleted=false"
+      register: cloudflared_found
+
+    - name: token | Create tunnel
+      ansible.builtin.uri:
+        url: "{{ cloudflared_api }}"
+        method: POST
+        body_format: json
+        body:
+          name: "{{ inventory_hostname }}"
+          config_src: cloudflare
+      register: cloudflared_created
+      changed_when: true
+      when: not cloudflared_found.json.result
+
+    - name: token | Read tunnel token
+      vars:
+        cloudflared_tunnel: "{{ cloudflared_found.json.result | first | default(cloudflared_created.json.result) }}"
+      ansible.builtin.uri:
+        url: "{{ cloudflared_api }}/{{ cloudflared_tunnel.id }}/token"
+      register: cloudflared_token

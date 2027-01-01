@@ -9,7 +9,7 @@
 
 - name: tunnel | Copy token
   ansible.builtin.copy:
-    content: "{{ cloudflared_secret.secret_bundle.secret_bundle_content.content | b64decode }}"
+    content: "{{ cloudflared_token.json.result }}"
     dest: /etc/cloudflared/token
     owner: root
     group: root
