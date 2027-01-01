@@ -9,7 +9,7 @@ services:
         - CMD-SHELL
         - node scripts/health-check.js
       timeout: 30s
-    image: actualbudget/actual-server:26.12.0
+    image: actualbudget/actual-server:27.1.0
     labels:
       docker-volume-backup.stop-during-backup: actual-budget
     ports:
