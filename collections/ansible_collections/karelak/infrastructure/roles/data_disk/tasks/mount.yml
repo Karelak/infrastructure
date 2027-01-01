@@ -1,0 +1,13 @@
+---
+- name: mount | Format disk if blank
+  community.general.filesystem:
+    dev: /dev/oracleoci/oraclevdb
+    fstype: ext4
+
+- name: mount | Mount disk
+  ansible.posix.mount:
+    src: /dev/oracleoci/oraclevdb
+    path: /srv
+    fstype: ext4
+    opts: defaults,x-systemd.before=docker.service,x-systemd.required-by=docker.service
+    state: mounted
