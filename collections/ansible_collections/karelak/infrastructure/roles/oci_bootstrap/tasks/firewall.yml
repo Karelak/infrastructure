@@ -1,0 +1,20 @@
+---
+- name: firewall | Check for saved iptables rules
+  ansible.builtin.stat:
+    path: /etc/iptables/rules.v4
+  register: oci_bootstrap_iptables
+
+- name: firewall | Leave filtering to the security list
+  when: oci_bootstrap_iptables.stat.exists
+  block:
+    - name: firewall | Stop rejecting incoming traffic
+      ansible.builtin.iptables:
+        chain: INPUT
+        jump: REJECT
+        reject_with: icmp-host-prohibited
+        state: absent
+
+    - name: firewall | Save iptables rules
+      community.general.iptables_state:
+        state: saved
+        path: /etc/iptables/rules.v4

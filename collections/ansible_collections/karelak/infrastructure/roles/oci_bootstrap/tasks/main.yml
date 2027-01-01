@@ -1,4 +1,7 @@
 ---
+- name: Import firewall tasks
+  ansible.builtin.import_tasks: firewall.yml
+
 - name: Import secret tasks
   ansible.builtin.import_tasks: secret.yml
 
