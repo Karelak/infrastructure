@@ -1,10 +1,10 @@
 ---
-- name: mount | Format disk if blank
+- name: mount | Format volume if blank
   community.general.filesystem:
     dev: /dev/oracleoci/oraclevdb
     fstype: ext4
 
-- name: mount | Mount disk
+- name: mount | Mount volume
   ansible.posix.mount:
     src: /dev/oracleoci/oraclevdb
     path: /srv

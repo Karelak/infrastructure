@@ -17,11 +17,11 @@
   roles:
     - karelak.infrastructure.tailscale
 
-- name: Data disk
+- name: Block volume
   hosts: cloud
   become: true
   roles:
-    - karelak.infrastructure.data_disk
+    - karelak.infrastructure.block_volume
 
 - name: Docker
   hosts: all
