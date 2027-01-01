@@ -9,6 +9,14 @@
     signed_by: https://pkg.cloudflare.com/cloudflare-main.gpg
     install_python_debian: true
 
+- name: install | Enable automatic updates
+  ansible.builtin.copy:
+    src: 52unattended-upgrades-cloudflared
+    dest: /etc/apt/apt.conf.d/52unattended-upgrades-cloudflared
+    owner: root
+    group: root
+    mode: "0644"
+
 - name: install | Install cloudflared
   ansible.builtin.apt:
     name: cloudflared

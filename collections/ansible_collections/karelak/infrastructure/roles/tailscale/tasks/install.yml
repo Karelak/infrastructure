@@ -11,6 +11,14 @@
     signed_by: "{{ tailscale_repo }}/{{ ansible_facts['distribution_release'] }}.noarmor.gpg"
     install_python_debian: true
 
+- name: install | Enable automatic updates
+  ansible.builtin.copy:
+    src: 52unattended-upgrades-tailscale
+    dest: /etc/apt/apt.conf.d/52unattended-upgrades-tailscale
+    owner: root
+    group: root
+    mode: "0644"
+
 - name: install | Install Tailscale
   ansible.builtin.apt:
     name: tailscale

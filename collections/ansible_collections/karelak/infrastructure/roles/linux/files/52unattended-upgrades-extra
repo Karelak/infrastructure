@@ -2,10 +2,6 @@
 Unattended-Upgrade::Origins-Pattern {
         "origin=Debian,codename=${distro_codename}-updates";
         "origin=Ubuntu,archive=${distro_codename}-updates";
-        "origin=Tailscale";
-        "origin=Docker";
-        "origin=cloudflared";
-        "origin=cloudsmith/caddy/stable";
 };
 Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-Time "04:00";
