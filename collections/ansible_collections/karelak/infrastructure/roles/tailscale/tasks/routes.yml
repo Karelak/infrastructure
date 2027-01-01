@@ -1,0 +1,28 @@
+---
+- name: routes | Enable IPv4 forwarding
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_forward
+    value: "1"
+    sysctl_file: /etc/sysctl.d/99-tailscale.conf
+
+- name: routes | Enable IPv6 forwarding
+  ansible.posix.sysctl:
+    name: net.ipv6.conf.all.forwarding
+    value: "1"
+    sysctl_file: /etc/sysctl.d/99-tailscale.conf
+
+- name: routes | Read Tailscale preferences
+  ansible.builtin.command: tailscale debug prefs
+  register: tailscale_prefs
+  changed_when: false
+  check_mode: false
+
+- name: routes | Advertise exit node
+  ansible.builtin.command: tailscale set --advertise-exit-node
+  changed_when: true
+  when: "'0.0.0.0/0' not in tailscale_prefs.stdout"
+
+- name: routes | Advertise Oracle subnet
+  ansible.builtin.command: tailscale set --advertise-routes=10.0.0.0/24
+  changed_when: true
+  when: "'10.0.0.0/24' not in tailscale_prefs.stdout"

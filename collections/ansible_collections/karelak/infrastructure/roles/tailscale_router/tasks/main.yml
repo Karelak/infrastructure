@@ -1,6 +1,0 @@
----
-- name: Import forwarding tasks
-  ansible.builtin.import_tasks: forwarding.yml
-
-- name: Import routes tasks
-  ansible.builtin.import_tasks: routes.yml
