@@ -1,0 +1,9 @@
+---
+services:
+  twitch-miner:
+    image: rdavidoff/twitch-channel-points-miner-v2:2.0.7
+    restart: unless-stopped
+    volumes:
+      - ./cookies:/usr/src/app/cookies
+      - ./logs:/usr/src/app/logs
+      - ./run.py:/usr/src/app/run.py:ro

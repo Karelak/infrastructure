@@ -1,0 +1,31 @@
+---
+- name: install | Configure Twitch miner
+  block:
+    - name: install | Create cookies directory
+      ansible.builtin.file:
+        path: "{{ twitch_miner_root }}/cookies"
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: install | Copy settings
+      ansible.builtin.copy:
+        src: run.py
+        dest: "{{ twitch_miner_root }}/run.py"
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart Twitch miner
+
+    - name: install | Copy Compose file
+      ansible.builtin.copy:
+        src: compose.yml
+        dest: "{{ twitch_miner_root }}/compose.yml"
+        owner: root
+        group: root
+        mode: "0644"
+
+- name: install | Start Twitch miner
+  community.docker.docker_compose_v2:
+    project_src: "{{ twitch_miner_root }}"
