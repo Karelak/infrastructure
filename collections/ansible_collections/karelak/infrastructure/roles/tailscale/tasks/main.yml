@@ -10,5 +10,4 @@
   ansible.builtin.import_tasks: join.yml
 
 - name: Import routes tasks
-  when: "'cloud' in group_names"
   ansible.builtin.import_tasks: routes.yml
