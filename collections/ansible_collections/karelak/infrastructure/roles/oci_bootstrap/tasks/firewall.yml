@@ -4,15 +4,26 @@
     path: /etc/iptables/rules.v4
   register: oci_bootstrap_iptables
 
-- name: firewall | Leave filtering to the security list
+- name: firewall | Open public ports
   when: oci_bootstrap_iptables.stat.exists
   block:
-    - name: firewall | Stop rejecting incoming traffic
+    - name: firewall | Allow HTTP and HTTPS
       ansible.builtin.iptables:
         chain: INPUT
-        jump: REJECT
-        reject_with: icmp-host-prohibited
-        state: absent
+        action: insert
+        protocol: tcp
+        destination_ports:
+          - "80"
+          - "443"
+        jump: ACCEPT
+
+    - name: firewall | Allow Tailscale direct connections
+      ansible.builtin.iptables:
+        chain: INPUT
+        action: insert
+        protocol: udp
+        destination_port: "41641"
+        jump: ACCEPT
 
     - name: firewall | Save iptables rules
       community.general.iptables_state:
