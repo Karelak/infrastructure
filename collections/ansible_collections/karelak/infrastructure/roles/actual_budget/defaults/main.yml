@@ -1,0 +1,3 @@
+---
+actual_budget_secret_name: "{{ inventory_hostname }}.actual-budget.env"
+actual_budget_root: /opt/actual-budget

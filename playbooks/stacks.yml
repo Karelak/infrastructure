@@ -10,3 +10,9 @@
   become: true
   roles:
     - karelak.infrastructure.vaultwarden
+
+- name: Actual Budget
+  hosts: homeserver
+  become: true
+  roles:
+    - karelak.infrastructure.actual_budget
