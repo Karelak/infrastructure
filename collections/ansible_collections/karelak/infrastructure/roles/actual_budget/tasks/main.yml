@@ -1,0 +1,9 @@
+---
+- name: Import secret tasks
+  ansible.builtin.import_tasks: secret.yml
+
+- name: Import install tasks
+  ansible.builtin.import_tasks: install.yml
+
+- name: Import caddy tasks
+  ansible.builtin.import_tasks: caddy.yml

@@ -1,0 +1,34 @@
+---
+services:
+  actual-budget:
+    healthcheck:
+      interval: 1m30s
+      retries: 5
+      start_period: 30s
+      test:
+        - CMD-SHELL
+        - node scripts/health-check.js
+      timeout: 30s
+    image: actualbudget/actual-server:26.12.0
+    labels:
+      docker-volume-backup.stop-during-backup: actual-budget
+    ports:
+      - 127.0.0.1:5006:5006
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+  backup:
+    environment:
+      AGE_PASSPHRASE: ${AGE_PASSPHRASE}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_ENDPOINT: ${AWS_ENDPOINT}
+      AWS_S3_BUCKET_NAME: ${AWS_S3_BUCKET_NAME}
+      AWS_S3_PATH: instance-01
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      BACKUP_JITTER: 1h
+      BACKUP_STOP_DURING_BACKUP_LABEL: actual-budget
+    image: offen/docker-volume-backup:v2.52.0
+    restart: unless-stopped
+    volumes:
+      - ./data:/backup/data:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
