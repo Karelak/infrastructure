@@ -17,6 +17,12 @@
   roles:
     - karelak.infrastructure.tailscale
 
+- name: Tailscale router
+  hosts: cloud
+  become: true
+  roles:
+    - karelak.infrastructure.tailscale_router
+
 - name: Block volume
   hosts: cloud
   become: true
