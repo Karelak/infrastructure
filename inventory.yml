@@ -8,6 +8,9 @@ all:
     cloud:
       hosts:
         instance-01:
+      vars:
+        tailscale_routes:
+          - 10.0.0.0/24
   vars:
     ansible_user: ansible
     oci_vault_id: ocid1.vault.oc1.uk-london-1.ervqf3xpaad5m.abwgiljrhepsl5qykfgrsrcqfjq6rymn2qoyjwjf7gxl72ym5bzaysz5to7q
