@@ -1,0 +1,24 @@
+---
+- name: firewall | Check for saved iptables rules
+  ansible.builtin.stat:
+    path: /etc/iptables/rules.v4
+  register: caddy_iptables
+
+- name: firewall | Allow HTTP and HTTPS
+  ansible.builtin.iptables:
+    chain: INPUT
+    action: insert
+    protocol: tcp
+    destination_ports:
+      - "80"
+      - "443"
+    jump: ACCEPT
+  when: caddy_iptables.stat.exists
+
+- name: firewall | Save HTTP and HTTPS rule
+  ansible.builtin.lineinfile:
+    path: /etc/iptables/rules.v4
+    line: -A INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT
+    insertbefore: ^-A INPUT -j REJECT
+    validate: iptables-restore --test %s
+  when: caddy_iptables.stat.exists

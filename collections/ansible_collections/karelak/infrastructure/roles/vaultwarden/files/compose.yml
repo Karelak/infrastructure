@@ -1,0 +1,42 @@
+---
+services:
+  backup:
+    environment:
+      AGE_PASSPHRASE: ${AGE_PASSPHRASE}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_ENDPOINT: ${AWS_ENDPOINT}
+      AWS_S3_BUCKET_NAME: ${AWS_S3_BUCKET_NAME}
+      AWS_S3_PATH: instance-01
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      BACKUP_JITTER: 1h
+      BACKUP_STOP_DURING_BACKUP_LABEL: vaultwarden
+    image: offen/docker-volume-backup:v2.52.0
+    restart: unless-stopped
+    volumes:
+      - ./data:/backup/data:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+  vaultwarden:
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      DOMAIN: ${DOMAIN}
+      PUSH_ENABLED: true
+      PUSH_IDENTITY_URI: https://identity.bitwarden.eu
+      PUSH_INSTALLATION_ID: ${PUSH_INSTALLATION_ID}
+      PUSH_INSTALLATION_KEY: ${PUSH_INSTALLATION_KEY}
+      PUSH_RELAY_URI: https://api.bitwarden.eu
+      SHOW_PASSWORD_HINT: false
+      SIGNUPS_ALLOWED: false
+      SMTP_FROM: ${SMTP_FROM}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_PORT: 587
+      SMTP_SECURITY: starttls
+      SMTP_USERNAME: ${SMTP_USERNAME}
+    image: vaultwarden/server:1.38.0
+    labels:
+      docker-volume-backup.stop-during-backup: vaultwarden
+    ports:
+      - 127.0.0.1:83:80
+    restart: unless-stopped
+    volumes:
+      - ./data:/data

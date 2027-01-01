@@ -4,3 +4,6 @@
 
 - name: Import config tasks
   ansible.builtin.import_tasks: config.yml
+
+- name: Import firewall tasks
+  ansible.builtin.import_tasks: firewall.yml

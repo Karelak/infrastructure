@@ -1,0 +1,31 @@
+---
+- name: install | Configure Vaultwarden
+  block:
+    - name: install | Create data directory
+      ansible.builtin.file:
+        path: "{{ vaultwarden_root }}/data"
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: install | Copy environment
+      ansible.builtin.copy:
+        content: "{{ vaultwarden_secret.secret_bundle.secret_bundle_content.content | b64decode }}"
+        dest: "{{ vaultwarden_root }}/.env"
+        owner: root
+        group: root
+        mode: "0600"
+      no_log: true
+
+    - name: install | Copy Compose file
+      ansible.builtin.copy:
+        src: compose.yml
+        dest: "{{ vaultwarden_root }}/compose.yml"
+        owner: root
+        group: root
+        mode: "0644"
+
+- name: install | Start Vaultwarden
+  community.docker.docker_compose_v2:
+    project_src: "{{ vaultwarden_root }}"

@@ -4,3 +4,9 @@
   become: true
   roles:
     - karelak.infrastructure.isponsorblocktv
+
+- name: Vaultwarden
+  hosts: instance-01
+  become: true
+  roles:
+    - karelak.infrastructure.vaultwarden

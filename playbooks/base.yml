@@ -30,7 +30,7 @@
     - karelak.infrastructure.cloudflared
 
 - name: Caddy
-  hosts: homeserver
+  hosts: instance-01
   become: true
   roles:
     - karelak.infrastructure.caddy
