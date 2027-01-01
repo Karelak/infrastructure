@@ -9,6 +9,14 @@
     signed_by: https://dl.cloudsmith.io/public/caddy/stable/gpg.key
     install_python_debian: true
 
+- name: install | Enable automatic updates
+  ansible.builtin.copy:
+    src: 52unattended-upgrades-caddy
+    dest: /etc/apt/apt.conf.d/52unattended-upgrades-caddy
+    owner: root
+    group: root
+    mode: "0644"
+
 - name: install | Install Caddy
   ansible.builtin.apt:
     name: caddy

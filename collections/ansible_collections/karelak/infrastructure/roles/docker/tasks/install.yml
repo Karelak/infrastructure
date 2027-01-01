@@ -10,6 +10,14 @@
         components: stable
         signed_by: https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}/gpg
 
+    - name: install | Enable automatic updates
+      ansible.builtin.copy:
+        src: 52unattended-upgrades-docker
+        dest: /etc/apt/apt.conf.d/52unattended-upgrades-docker
+        owner: root
+        group: root
+        mode: "0644"
+
     - name: install | Create Docker config directory
       ansible.builtin.file:
         path: /etc/docker
