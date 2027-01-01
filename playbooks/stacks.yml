@@ -16,3 +16,9 @@
   become: true
   roles:
     - karelak.infrastructure.actual_budget
+
+- name: Twitch miner
+  hosts: instance-01
+  become: true
+  roles:
+    - karelak.infrastructure.twitch_miner
