@@ -12,7 +12,7 @@
     - karelak.infrastructure.vaultwarden
 
 - name: Actual Budget
-  hosts: homeserver
+  hosts: instance-01
   become: true
   roles:
     - karelak.infrastructure.actual_budget
