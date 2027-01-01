@@ -1,0 +1,34 @@
+---
+- name: routes | Enable IPv4 forwarding
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_forward
+    value: "1"
+    sysctl_file: /etc/sysctl.d/99-tailscale.conf
+
+- name: routes | Enable IPv6 forwarding
+  ansible.posix.sysctl:
+    name: net.ipv6.conf.all.forwarding
+    value: "1"
+    sysctl_file: /etc/sysctl.d/99-tailscale.conf
+
+- name: routes | Advertise routes
+  vars:
+    tailscale_settings: "{{ tailscale_get.stdout | from_json }}"
+  block:
+    - name: routes | Read Tailscale settings
+      ansible.builtin.command: tailscale get --json
+      register: tailscale_get
+      changed_when: false
+      check_mode: false
+
+    - name: routes | Advertise exit node
+      ansible.builtin.command: tailscale set --advertise-exit-node
+      changed_when: true
+      when: not tailscale_settings['advertise-exit-node']
+
+    - name: routes | Advertise subnet
+      ansible.builtin.command: tailscale set --advertise-routes={{ tailscale_advertised_subnet }}
+      changed_when: true
+      when:
+        - tailscale_advertised_subnet is defined
+        - tailscale_advertised_subnet not in tailscale_settings['advertise-routes']

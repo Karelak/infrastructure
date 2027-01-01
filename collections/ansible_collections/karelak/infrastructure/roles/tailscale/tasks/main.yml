@@ -8,3 +8,6 @@
 - name: Import join tasks
   when: tailscale_authkey is defined
   ansible.builtin.import_tasks: join.yml
+
+- name: Import routes tasks
+  ansible.builtin.import_tasks: routes.yml
