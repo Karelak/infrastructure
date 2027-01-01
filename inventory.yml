@@ -10,6 +10,8 @@ all:
         instance-01:
       vars:
         tailscale_routes:
+          - 0.0.0.0/0
+          - ::/0
           - 10.0.0.0/24
   vars:
     ansible_user: ansible
