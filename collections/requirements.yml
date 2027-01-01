@@ -2,4 +2,4 @@
 collections:
   - name: https://github.com/oracle/oci-ansible-collection.git
     type: git
-    version: v5.5.0
+    version: v5.6.0
